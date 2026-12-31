@@ -2,7 +2,7 @@
 
 All notable releases of **MotiusOS** are documented here. Every release ships both a full Live USB ISO (`motius-os-<version>-amd64.iso`) and a 1-click over-the-air update (`manifest.json` + `motius-update-latest.tar.gz`).
 
-## [Unreleased] — The Motius Era
+## [1.3.0] — The Motius Era
 ### Added
 - **Parrot-class Security Suite**: new `motius-security` CLI (`list`, `install`, `audit`, `harden`, `update`) with a categorized 59-package toolkit at `/etc/motius/security-tools.list` — hardening, recon, web analysis, password auditing, wireless, sniffing, forensics and privacy, 100% from official Debian repos.
 - **Animated Motius logo** (`motius-logo-animated.svg`): Samsung-style shimmer sweep over the glass M — used on the site, favicon and README.
@@ -13,6 +13,13 @@ All notable releases of **MotiusOS** are documented here. Every release ships bo
 - **Donations moved from Stripe to [Buy Me Soda](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13)** — one link, any amount, no subscriptions; Stripe checkout and monthly tiers removed.
 ### Security
 - `motius-security harden` baseline: AppArmor, UFW (default-deny inbound), fail2ban and auditd enablement, with safe manual opt-in for usbguard.
+### Fixed (repo completeness — nothing breaks on a fresh build)
+- **Shipped the missing hotkey daemon unit** `usr/lib/systemd/user/cutefish-spotlight-hotkey.service` (starts `motiusd` at login; previously only present in the upstream build tree) and enabled it globally in `motius-post-update.sh`.
+- **Shipped default wallpapers** `motius-light.png` / `motius-dark.png` under `/usr/share/backgrounds/cutefishos/` so the default wallpaper resolves on fresh installs (live video wallpapers still fall back to static automatically).
+- **Shipped `/usr/share/motius/motius-logo.png`** (plymouth boot-logo source) and **`/usr/lib/os-release`** with correct MotiusOS 1.3.0 branding.
+- **Version baseline aligned to 1.3.0** (`/etc/motius/version`, os-release, docs, README all agree).
+- **Build scripts made portable**: `wsl-fast-iso.sh`, `verify-release.sh` and `build-motius-update.sh` now honor `MOTIUS_*` environment variables instead of hardcoding the original author's `/mnt/d/...` paths.
+- **New `scripts/gen-release-key.sh`**: generates your own Ed25519 OTA signing keypair and rotates `release-signing.pub` — **required before publishing releases** (OTA signature verification is mandatory and the inherited public key has no matching private key).
 
 ## [1.2.4] — Universal Compatibility Hotfix
 ### Fixed

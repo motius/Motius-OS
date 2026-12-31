@@ -250,6 +250,44 @@ sudo motius-security update               # Latest packages: full-upgrade + auto
 
 <br />
 
+## 🚀 Publishing Signed OTA Updates (read this before your first release)
+
+OTA signature verification is **mandatory** on installed systems: `motius-update` refuses
+unsigned or wrongly-signed tarballs. The `release-signing.pub` inherited in this repo
+belongs to the pre-fork project — you don't hold its private half — so **generate your own
+keypair once, before building/publishing your first release**:
+
+```bash
+scripts/gen-release-key.sh        # creates ~/.motius-keys/ota-signing-ed25519.key
+                                  # and rotates system/etc/motius/release-signing.pub
+git add system/etc/motius/release-signing.pub && git commit -m "Rotate OTA signing key"
+```
+
+Then build & publish releases with `scripts/build-motius-update.sh` (signs automatically
+using that key) and upload `manifest.json`, `motius-update-latest.tar.gz` and the `.sig`
+to a GitHub release. Installed systems will verify against the rotated public key.
+Keep the private key out of git, forever.
+
+<details>
+<summary><strong>Building the ISO from this repo</strong></summary>
+
+The repo's `system/` tree maps 1:1 onto live-build's `config/includes.chroot/` overlay:
+
+1. Initialize a live-build workspace from a Debian 13 / Cutefish base (or unpack the
+   upstream GleamOS ISO — the layout matches).
+2. `rsync -a system/ <workspace>/config/includes.chroot/` after **removing stale
+   `gleam-*` files** from the base (`find <chroot> -name '*gleam*' -exec rm -rf {} +`).
+3. Compile the native C utilities: `cd src && make` → install the 11 binaries into
+   `usr/libexec/cutefish-compat/` and `usr/bin/` as per `src/Makefile`.
+4. Repack the ISO (the reference flow in `scripts/wsl-fast-iso.sh` uses `xorriso`;
+   override `MOTIUS_SRC_ISO_DIR`, `MOTIUS_CHROOT_DIR`, `MOTIUS_OUT_DIR` to point at
+   your own workspace instead of the original author's `/mnt/d/...` paths).
+5. Validate with `MOTIUS_BUILD_ROOT=<workspace> scripts/verify-release.sh --pre-build`.
+
+</details>
+
+<br />
+
 ## Installation
 
 1. Download **`motius-os-1.3.0-amd64.iso`** (1.85 GB) free from the [**Official Motius Studios Site**](https://motius.github.io/Motius-OS/#download) or [**GitHub Latest Release**](https://github.com/motius/Motius-OS/releases/latest).

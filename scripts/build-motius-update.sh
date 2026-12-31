@@ -9,9 +9,9 @@ set -euo pipefail
 
 VER="${1:-1.2.3}"
 NOTES="${2:-MotiusOS 1.2.3 Rock-Solid Release — Ed25519 signed OTAs, APT pinning (fixes Cutefish 1.0 revert), compact 50 MB initrd (fixes BIOS kernel panic), multi-monitor & fast-shutdown live wallpapers, native Cutefish clipboard with image thumbnails, Win+L lock screen, fixed Store search & web apps, fixed Wine/Waydroid/macOS/Archive compat layers, ASUS X515MA mic quirk, legacy NVIDIA 8600M GT & Chromium Google sign-in fixes.}"
-SRC="/mnt/d/cutefish-flow/iso/config/includes.chroot"
-OUT="/mnt/d/cutefish-flow/updates"
-SIGN_KEY="/root/.motius-keys/ota-signing-ed25519.key"
+SRC="${MOTIUS_SRC:-/mnt/d/cutefish-flow/iso/config/includes.chroot}"
+OUT="${MOTIUS_OUT:-/mnt/d/cutefish-flow/updates}"
+SIGN_KEY="${MOTIUS_SIGN_KEY:-$HOME/.motius-keys/ota-signing-ed25519.key}"
 mkdir -p "$OUT"
 
 # Update version file cleanly before packaging

@@ -1,0 +1,10 @@
+PRETTY_NAME="MotiusOS 1.3.0"
+NAME="MotiusOS"
+ID=motius
+VERSION_ID="1.3.0"
+VERSION="1.3.0"
+VERSION_CODENAME=trixie
+ID_LIKE=debian
+HOME_URL="https://github.com/motius/Motius-OS"
+SUPPORT_URL="https://github.com/motius/Motius-OS/issues"
+BUG_REPORT_URL="https://github.com/motius/Motius-OS/issues"

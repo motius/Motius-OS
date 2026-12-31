@@ -1,0 +1,15 @@
+[Unit]
+# Pure-C evdev hotkey daemon: Win+B bench, Win+G boost, spotlight keys
+Description=MotiusOS Global Hotkey Daemon (motiusd)
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/usr/libexec/cutefish-compat/motiusd
+Restart=on-failure
+RestartSec=2
+# Private runtime state (lock + bounded log) lives in $XDG_RUNTIME_DIR per motiusd 1.2.3 design
+
+[Install]
+WantedBy=default.target

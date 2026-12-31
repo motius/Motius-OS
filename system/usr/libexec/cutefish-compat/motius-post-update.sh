@@ -43,6 +43,7 @@ rm -rf /etc/sddm.conf.d/10-motius-numlock.conf \
 
 systemctl disable --now winbind.service 2>/dev/null || true
 systemctl --global enable motius-apps-sync.path 2>/dev/null || true
+systemctl --global enable cutefish-spotlight-hotkey.service 2>/dev/null || true
 systemctl daemon-reload 2>/dev/null || true
 
 # 3. On installed disks (non-live), purge any stray Live ISO installer/chroot artifacts

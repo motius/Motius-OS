@@ -9,7 +9,7 @@ MODE="${1:---pre-build}"
 VER="${2:-1.2.3}"
 ISO_PATH="${3:-/mnt/d/cutefish-flow/out/motius-os-${VER}-amd64.iso}"
 
-ROOT="/mnt/d/cutefish-flow"
+ROOT="${MOTIUS_BUILD_ROOT:-/mnt/d/cutefish-flow}"
 INC="${ROOT}/iso/config/includes.chroot"
 CHROOT="/root/trixie-builder/work/iso/chroot"
 BINARY="/root/trixie-builder/work/iso/binary"

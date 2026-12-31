@@ -9,13 +9,13 @@
 set -euo pipefail
 
 T_START=$(date +%s)
-SRC_ISO_DIR="/mnt/d/cutefish-flow/iso"
-CHROOT_DIR="/root/trixie-builder"
+SRC_ISO_DIR="${MOTIUS_SRC_ISO_DIR:-/mnt/d/cutefish-flow/iso}"
+CHROOT_DIR="${MOTIUS_CHROOT_DIR:-/root/trixie-builder}"
 WORK_ISO="$CHROOT_DIR/work/iso"
 LIVE_CHROOT="$WORK_ISO/chroot"
 BINARY_DIR="$WORK_ISO/binary"
 ISOHDPFX="$CHROOT_DIR/work/isohdpfx.bin"
-OUT_DIR="/mnt/d/cutefish-flow/out"
+OUT_DIR="${MOTIUS_OUT_DIR:-/mnt/d/cutefish-flow/out}"
 
 ISO_NAME="${1:-motius-os-1.2.3-amd64}"
 shift || true
