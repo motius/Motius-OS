@@ -3,12 +3,13 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Gleam Studios — GleamOS | The $0 Liquid Glass OS</title>
-<meta name="description" content="GleamOS by Gleam Studios: a 100% free, open-source Liquid Glass operating system idling at 350 MB RAM with built-in Windows (.EXE), Android (.APK), macOS (.DMG), and Linux compatibility." />
-<meta property="og:title" content="Gleam Studios — GleamOS ($0 Liquid Glass OS)" />
+<title>Motius Studios — MotiusOS | The $0 Liquid Glass OS</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/motius_logo_animated.svg" />
+<meta name="description" content="MotiusOS by Motius Studios: a 100% free, open-source Liquid Glass operating system idling at 350 MB RAM with built-in Windows (.EXE), Android (.APK), macOS (.DMG), and Linux compatibility." />
+<meta property="og:title" content="Motius Studios — MotiusOS ($0 Liquid Glass OS)" />
 <meta property="og:description" content="350 MB idle RAM. Real 4K Liquid Glass. Runs .EXE, .APK, .DMG, Roblox & Steam. 100% Free & Open Source forever." />
-<meta property="og:image" content="https://spidermonkey1234.github.io/gleam-os/assets/bg-aurora.jpg" />
-<link rel="icon" type="image/png" href="./assets/gleam_logo.png" />
+<meta property="og:image" content="https://motius.github.io/Motius-OS/assets/bg-aurora.jpg" />
+<link rel="icon" type="image/png" href="./assets/motius_logo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
@@ -23,7 +24,7 @@
     --emerald: #34D399;
     --violet: #A78BFA;
     --rose: #FF3B5C;
-    --stripe: #635BFF;
+    --soda: #10B981;
     --venmo: #008CFF;
     --text: #F8FAFC;
     --muted: #94A3B8;
@@ -186,9 +187,9 @@
     border: 1px solid rgba(255, 255, 255, 0.20); backdrop-filter: blur(18px);
   }
   .btn-glass:hover { background: rgba(255, 255, 255, 0.13); border-color: rgba(255, 255, 255, 0.35); }
-  .btn-stripe {
-    background: linear-gradient(135deg, #635BFF 0%, #818CF8 100%); color: #fff;
-    box-shadow: 0 14px 36px rgba(99, 91, 255, 0.40);
+  .btn-soda {
+    background: linear-gradient(135deg, #0D9488 0%, #34D399 100%); color: #fff;
+    box-shadow: 0 14px 36px rgba(16, 185, 129, 0.40);
   }
   .btn-venmo {
     background: linear-gradient(135deg, #008CFF 0%, #0EA5E9 100%); color: #fff;
@@ -205,7 +206,7 @@
   .metric-val { font-size: 32px; font-weight: 900; letter-spacing: -1.2px; line-height: 1.05; }
   .metric-lbl { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.7px; margin-top: 4px; }
 
-  /* ================= INTERACTIVE GLEAMOS DESKTOP SIMULATOR ================= */
+  /* ================= INTERACTIVE MOTIUSOS DESKTOP SIMULATOR ================= */
   .sim-section { padding: 54px 0 40px; }
   .sim-controls {
     display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
@@ -365,7 +366,7 @@
   .ram-track { width: 100%; height: 22px; border-radius: 999px; background: rgba(255,255,255,0.07); overflow: hidden; }
   .ram-fill { height: 100%; border-radius: 999px; transition: width 1.1s cubic-bezier(.22,1,.36,1); }
   .ram-fill.win { background: linear-gradient(90deg, #DC2626, #FF3B5C); box-shadow: 0 0 24px rgba(255,59,92,0.55); }
-  .ram-fill.gleam { background: linear-gradient(90deg, #10B981, #38BDF8); box-shadow: 0 0 24px rgba(52,211,153,0.65); }
+  .ram-fill.motius { background: linear-gradient(90deg, #10B981, #38BDF8); box-shadow: 0 0 24px rgba(52,211,153,0.65); }
 
   .vs-table { display: flex; flex-direction: column; gap: 12px; }
   .vs-row {
@@ -407,7 +408,7 @@
   .cpill strong { font-size: 14px; display: block; color: #fff; }
   .cpill small { font-size: 12px; color: #94A3B8; }
 
-  /* ================= EXTENSIBLE GLEAM STUDIOS MEMBERSHIPS ================= */
+  /* ================= EXTENSIBLE MOTIUS STUDIOS MEMBERSHIPS ================= */
   .mem-sec { padding: 72px 0 42px; }
   .tier-grid {
     display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; align-items: stretch;
@@ -555,7 +556,7 @@
     background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.24);
     transition: transform .15s ease, background .15s ease, border-color .15s ease;
   }
-  .qd-pill:hover { transform: translateY(-2px); background: rgba(99, 91, 255, 0.55); border-color: #C4B5FD; }
+  .qd-pill:hover { transform: translateY(-2px); background: rgba(16, 185, 129, 0.55); border-color: #6EE7B7; }
   .qd-pill.custom-pill {
     background: linear-gradient(135deg, #635BFF 0%, #38BDF8 100%); border-color: rgba(255,255,255,0.42);
   }
@@ -664,16 +665,16 @@
 <div class="nav-shell">
   <nav>
     <a class="brand" href="#">
-      <span class="brand-orb"><img src="./assets/gleam_logo.png" alt="Gleam Studios" /></span>
-      <span>Gleam Studios</span>
+      <span class="brand-orb"><img src="./assets/motius_logo_animated.svg" alt="MotiusOS logo" /></span>
+      <span>Motius Studios</span>
       <span class="ver-chip" id="nav-ver">v1.3.0</span>
     </a>
     <div class="nav-links">
       <a href="#preview">Interactive Demo</a>
       <a href="#benchmarks">350 MB Proof</a>
       <a href="#features">Compatibility</a>
-      <a href="#memberships">Memberships</a>
-      <a href="https://github.com/Spidermonkey1234/gleam-os" target="_blank" rel="noopener">GitHub</a>
+      <a href="#memberships">Support</a>
+      <a href="https://github.com/motius/Motius-OS" target="_blank" rel="noopener">GitHub</a>
       <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
     </div>
     <div class="nav-actions">
@@ -688,25 +689,22 @@
   <header class="hero">
     <div class="live-kicker">
       <span class="pulse-dot"></span>
-      <span id="kicker-stats">GleamOS 1.3.0 Out Now &middot; 100% Open Source &middot; Zero Paywalls</span>
+      <span id="kicker-stats">MotiusOS 1.3.0 Out Now &middot; 100% Open Source &middot; Zero Paywalls</span>
     </div>
     <h1>Liquid Glass.<br><span class="prism-text">350 MB RAM. $0 Forever.</span></h1>
     <p class="hero-lead">
       Windows 11 idles at <strong>4,280 MB</strong> and leaves 400 million PCs behind.
-      <strong>GleamOS</strong> brings 4K Liquid Glass, instant Spotlight, and native Windows <code>.EXE</code>, Android <code>.APK</code>, and macOS <code>.DMG</code> support to any 64&#8209;bit&nbsp;PC.
+      <strong>MotiusOS</strong> brings 4K Liquid Glass, instant Spotlight, and native Windows <code>.EXE</code>, Android <code>.APK</code>, and macOS <code>.DMG</code> support to any 64&#8209;bit&nbsp;PC.
     </p>
     <div class="hero-ctas">
-      <a class="btn btn-hero" href="#download">Download GleamOS Free (1.85 GB)</a>
-      <a class="btn btn-stripe" href="#donate" onclick="openDonateModal(); return false;">&#9829; Donate to GleamOS</a>
+      <a class="btn btn-hero" href="#download">Download MotiusOS Free (1.85 GB)</a>
+      <a class="btn btn-soda" href="#donate" onclick="openDonateModal(); return false;">&#9829; Buy Me a Soda</a>
       <a class="btn btn-glass" href="#preview">Try Interactive Desktop</a>
     </div>
 
     <div class="quick-donate-strip" id="donate-quick">
-      <span class="qd-label">&#9829; 1-Click Donate (Stripe / Apple Pay / Card):</span>
-      <a class="qd-pill" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">$5</a>
-      <a class="qd-pill" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">$10</a>
-      <a class="qd-pill" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">$25</a>
-      <a class="qd-pill custom-pill" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">Any Amount ($1+) &rarr;</a>
+      <span class="qd-label">&#9829; 1-Click Tip via Buy Me Soda:</span>
+      <a class="qd-pill custom-pill" href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13" target="_blank" rel="noopener">Buy Me a Soda &mdash; Any Amount &rarr;</a>
     </div>
 
     <div class="glass-panel metrics-bar">
@@ -717,28 +715,28 @@
     </div>
   </header>
 
-  <!-- INTERACTIVE GLEAMOS DESKTOP SIMULATOR -->
+  <!-- INTERACTIVE MOTIUSOS DESKTOP SIMULATOR -->
   <section class="sim-section reveal-on-scroll" id="preview">
     <div class="sim-controls">
       <div class="sim-label"><span class="pulse-dot"></span> Interactive Desktop Preview &mdash; Click Dock Icons &amp; Switch Wallpapers</div>
       <div class="wp-switcher" id="wp-switcher">
         <button class="wp-btn active" data-wp="aurora" data-mode="dark">Aurora Fjord</button>
-        <button class="wp-btn" data-wp="dark" data-mode="dark">Gleam Dark</button>
-        <button class="wp-btn" data-wp="light" data-mode="light">Gleam Light</button>
+        <button class="wp-btn" data-wp="dark" data-mode="dark">Motius Dark</button>
+        <button class="wp-btn" data-wp="light" data-mode="light">Motius Light</button>
         <button class="wp-btn" data-wp="patagonia" data-mode="dark">Patagonia</button>
       </div>
     </div>
 
     <div class="monitor-stage">
       <div class="os-monitor" id="os-monitor">
-        <img class="os-wp-base" id="wp-base" src="./assets/bg-aurora.jpg" alt="GleamOS Wallpaper" />
+        <img class="os-wp-base" id="wp-base" src="./assets/bg-aurora.jpg" alt="MotiusOS Wallpaper" />
         <img class="os-wp-next" id="wp-next" src="./assets/bg-aurora.jpg" alt="" />
 
         <!-- Real Cutefish Topbar -->
         <div class="sim-topbar" id="sim-topbar">
           <div class="sim-tb-group">
-            <img src="./assets/gleam_logo.png" alt="" />
-            <span id="sim-ver-label">GleamOS 1.3.0</span>
+            <img src="./assets/motius_logo.png" alt="" />
+            <span id="sim-ver-label">MotiusOS 1.3.0</span>
             <span style="opacity:0.62;font-weight:500;">File</span>
             <span style="opacity:0.62;font-weight:500;">Edit</span>
             <span style="opacity:0.62;font-weight:500;">View</span>
@@ -757,7 +755,7 @@
         <!-- Real Floating Cutefish Liquid Glass Dock -->
         <div class="sim-dock" id="sim-dock">
           <button class="dock-btn active" data-app="spotlight" aria-label="Spotlight"><span class="dock-tip">Spotlight Search</span><img src="./assets/icons/cutefish-overview.svg" alt="" /></button>
-          <button class="dock-btn" data-app="store" aria-label="Gleam Store"><span class="dock-tip">Native Gleam Store</span><img src="./assets/icons/file-manager.svg" alt="" /></button>
+          <button class="dock-btn" data-app="store" aria-label="Motius Store"><span class="dock-tip">Native Motius Store</span><img src="./assets/icons/file-manager.svg" alt="" /></button>
           <button class="dock-btn" data-app="terminal" aria-label="Terminal"><span class="dock-tip">Terminal &amp; OTA</span><img src="./assets/icons/utilities-terminal.svg" alt="" /></button>
           <button class="dock-btn" data-app="sysmon" aria-label="System Monitor"><span class="dock-tip">350 MB Monitor</span><img src="./assets/icons/chromium.svg" alt="" /></button>
           <button class="dock-btn" data-app="compat" aria-label="Compatibility"><span class="dock-tip">.EXE / .APK / .DMG</span><img src="./assets/icons/preferences-system.svg" alt="" /></button>
@@ -788,10 +786,10 @@
           <div class="ram-track"><div class="ram-fill" style="width:50%;background:linear-gradient(90deg,#D97706,#FBBF24);"></div></div>
         </div>
         <div class="ram-row">
-          <div class="ram-head"><span class="ram-name" style="color:#fff;">GleamOS 1.3.0 (Liquid Glass Active)</span><span class="ram-num" style="color:var(--emerald);">350 MB</span></div>
-          <div class="ram-track"><div class="ram-fill gleam" style="width:9.5%;"></div></div>
+          <div class="ram-head"><span class="ram-name" style="color:#fff;">MotiusOS 1.3.0 (Liquid Glass Active)</span><span class="ram-num" style="color:var(--emerald);">350 MB</span></div>
+          <div class="ram-track"><div class="ram-fill motius" style="width:9.5%;"></div></div>
         </div>
-        <p style="margin-top:22px;font-size:13.5px;color:#94A3B8;">Verified live on a 2 GB RAM / 2 CPU-core VM with Liquid Glass blur, floating dock, and native GTK3 Gleam Store running smoothly.</p>
+        <p style="margin-top:22px;font-size:13.5px;color:#94A3B8;">Verified live on a 2 GB RAM / 2 CPU-core VM with Liquid Glass blur, floating dock, and native GTK3 Motius Store running smoothly.</p>
       </div>
 
       <div class="glass-panel bench-card">
@@ -819,13 +817,13 @@
         <div>
           <span class="b-tag">Verified 8/8 E2E in v1.3.0</span>
           <h3>Double-Click .EXE, .APK, .DMG &amp; Linux Apps</h3>
-          <p>Drop a Windows installer, Android APK, or macOS app bundle straight onto GleamOS. Each runtime activates only when launched and reaps cleanly to <strong>0 MB idle RAM</strong>.</p>
+          <p>Drop a Windows installer, Android APK, or macOS app bundle straight onto MotiusOS. Each runtime activates only when launched and reaps cleanly to <strong>0 MB idle RAM</strong>.</p>
         </div>
         <div class="compat-pills">
           <div class="cpill"><div class="cpill-dot" style="background:linear-gradient(135deg,#0284C7,#38BDF8);">EXE</div><div><strong>Windows (.EXE / .MSI)</strong><small>Wine 10 + Auto-Self-Heal</small></div></div>
           <div class="cpill"><div class="cpill-dot" style="background:linear-gradient(135deg,#059669,#34D399);">APK</div><div><strong>Android (.APK / .XAPK)</strong><small>Waydroid + Kernel Binder</small></div></div>
           <div class="cpill"><div class="cpill-dot" style="background:linear-gradient(135deg,#475569,#94A3B8);">DMG</div><div><strong>macOS (.DMG / .APP)</strong><small>Darling 2026 + Launchpad Sync</small></div></div>
-          <div class="cpill"><div class="cpill-dot" style="background:linear-gradient(135deg,#7C3AED,#38BDF8);">APP</div><div><strong>Roblox, Steam &amp; Linux</strong><small>1-Click Native Gleam Store</small></div></div>
+          <div class="cpill"><div class="cpill-dot" style="background:linear-gradient(135deg,#7C3AED,#38BDF8);">APP</div><div><strong>Roblox, Steam &amp; Linux</strong><small>1-Click Native Motius Store</small></div></div>
         </div>
       </div>
 
@@ -836,7 +834,7 @@
           <p>Includes 25+ curated 4K wallpapers and live animated Liquid Glass chrome waves — with smart battery &amp; fullscreen-game pause so FPS stays maxed.</p>
         </div>
         <div style="margin-top:22px;padding:14px 16px;border-radius:16px;background:rgba(8,14,28,0.72);border:1px solid rgba(255,255,255,0.18);font-size:13px;color:#E2E8F0;">
-          <strong>Smart GPU Auto-Tuner:</strong> Intel &amp; AMD Vulkan active out of the box, 1-click <code>gleam gpu install</code> for NVIDIA RTX/GTX, plus legacy Tesla fallback.
+          <strong>Smart GPU Auto-Tuner:</strong> Intel &amp; AMD Vulkan active out of the box, 1-click <code>motius gpu install</code> for NVIDIA RTX/GTX, plus legacy Tesla fallback.
         </div>
       </div>
 
@@ -844,7 +842,7 @@
         <div>
           <span class="b-tag">Ed25519 Signed</span>
           <h3>1-Click OTA Updates</h3>
-          <p>Update without wiping your files. Cryptographically verified delta updates with automatic rollback snapshots built into Gleam Updater.</p>
+          <p>Update without wiping your files. Cryptographically verified delta updates with automatic rollback snapshots built into Motius Updater.</p>
         </div>
       </div>
 
@@ -860,25 +858,25 @@
         <div>
           <span class="b-tag">Native C + GTK3</span>
           <h3>Zero Electron Bloat</h3>
-          <p>Spotlight, Gleam Store, Liquid Glass Settings, Wallpaper Studio, and Boot Manager are compiled native C binaries launching in milliseconds.</p>
+          <p>Spotlight, Motius Store, Liquid Glass Settings, Wallpaper Studio, and Boot Manager are compiled native C binaries launching in milliseconds.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EXTENSIBLE GLEAM STUDIOS MEMBERSHIPS (MONTHLY ONLY) -->
+  <!-- MOTIUS SUPPORT TIERS (FREE FOREVER + OPTIONAL TIPS) -->
   <section class="mem-sec reveal-on-scroll" id="memberships">
     <div class="sec-head">
-      <div class="sec-eyebrow">Gleam Studios Memberships</div>
-      <h2>GleamOS Core Stays $0 Forever.<br>Go Deeper With Gleam+.</h2>
-      <p>Every update, driver, and compatibility layer is free for everyone. Optional monthly memberships fund hardware testing and unlock exclusive 4K wallpaper vaults, early betas, and VIP priority support.</p>
+      <div class="sec-eyebrow">Support MotiusOS</div>
+      <h2>MotiusOS Stays $0 Forever.<br>Fuel It With A Soda.</h2>
+      <p>Every update, driver, and compatibility layer is free for everyone. Optional 1-click tips via Buy Me Soda fund old-PC test hardware, the Parrot-class security toolkit, and faster updates — with zero paywalls, zero subscriptions, forever.</p>
     </div>
 
     <div class="tier-grid" id="tier-grid"></div>
 
     <div class="portal-foot">
-      Monthly plans &bull; Cancel or upgrade anytime in 1 click via Stripe &bull; Already a member?
-      <a href="https://billing.stripe.com/p/login/cNicN5c8KeD2gqfa8Ubsc00" target="_blank" rel="noopener">Manage or Cancel Subscription &rarr;</a>
+      100% free forever &bull; Tips are voluntary, account-free &amp; subscription-free via
+      <a href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13" target="_blank" rel="noopener">Buy Me Soda &rarr;</a>
     </div>
   </section>
 
@@ -886,9 +884,9 @@
   <section class="dl-sec reveal-on-scroll" id="download">
     <div class="glass-panel dl-hub" id="support">
       <div class="dl-info">
-        <span class="b-tag" style="background:rgba(52,211,153,0.18);border-color:rgba(52,211,153,0.45);color:#6EE7B7;">Gleam Studios Official Release</span>
-        <h2>Download GleamOS <span id="dl-ver">1.3.0</span></h2>
-        <p>GleamOS is <strong>100% free</strong> with full download speed and zero locked features. If GleamOS saved your laptop, you can optionally chip in to help Gleam Studios buy old test hardware and ship faster updates.</p>
+        <span class="b-tag" style="background:rgba(52,211,153,0.18);border-color:rgba(52,211,153,0.45);color:#6EE7B7;">Motius Studios Official Release</span>
+        <h2>Download MotiusOS <span id="dl-ver">1.3.0</span></h2>
+        <p>MotiusOS is <strong>100% free</strong> with full download speed and zero locked features. If MotiusOS saved your laptop, you can optionally chip in to help Motius Studios buy old test hardware and ship faster updates.</p>
 
         <ul class="spec-list">
           <li><span class="spec-check">&#10003;</span> Works on ALL 64-bit Intel &amp; AMD PCs (amd64)</li>
@@ -898,7 +896,7 @@
         </ul>
 
         <div class="ota-box">
-          Already running GleamOS? Upgrade in 1 click via <strong>Gleam Updater</strong> or run <code>sudo gleam-update</code>
+          Already running MotiusOS? Upgrade in 1 click via <strong>Motius Updater</strong> or run <code>sudo motius-update</code>
         </div>
         <div class="sha-row">
           <span>SHA-256:</span>
@@ -908,49 +906,35 @@
       </div>
 
       <div class="pwyw-box" id="donate">
-        <div class="pwyw-title">&#9829; 1-Click Voluntary Donation (Stripe &middot; Apple Pay &middot; Card)</div>
+        <div class="pwyw-title">&#9829; 1-Click Voluntary Tip &mdash; Buy Me a Soda</div>
 
-        <div class="direct-donate-grid">
-          <a class="dd-card" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">
-            <strong>$5</strong>
-            <span>Coffee Tip &rarr;</span>
-          </a>
-          <a class="dd-card" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">
-            <strong>$10</strong>
-            <span>Supporter &rarr;</span>
-          </a>
-          <a class="dd-card" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">
-            <strong>$25</strong>
-            <span>Hardware Hero &rarr;</span>
-          </a>
-          <a class="dd-card dd-custom" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">
-            <strong>Custom $</strong>
-            <span>Choose Any Amount &rarr;</span>
-          </a>
-        </div>
+        <a class="dd-card dd-custom" style="display:block;text-align:center;padding:22px;" href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13" target="_blank" rel="noopener">
+          <strong>&#9829; Buy Me a Soda</strong>
+          <span>Any amount &middot; No account &middot; 100% optional &rarr;</span>
+        </a>
 
         <div class="pay-stack">
-          <a class="btn btn-hero" style="width:100%;" id="iso-direct-btn" href="https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.3.0/gleam-os-1.3.0-amd64.iso">
-            Download GleamOS 1.3.0 ISO (1.85 GB) &mdash; 100% Free
+          <a class="btn btn-hero" style="width:100%;" id="iso-direct-btn" href="https://github.com/motius/Motius-OS/releases/download/v1.3.0/motius-os-1.3.0-amd64.iso">
+            Download MotiusOS 1.3.0 ISO (1.85 GB) &mdash; 100% Free
           </a>
         </div>
 
         <div class="trust-strip">
-          <span>Apple Pay &middot; Google Pay &middot; Cards via Stripe</span>
+          <span>Tips via Buy Me Soda &middot; No subscriptions, ever</span>
           <span>&bull;</span>
-          <a href="#memberships" style="color:#A7F3D0;text-decoration:none;">Monthly Memberships &rarr;</a>
+          <a href="#memberships" style="color:#A7F3D0;text-decoration:none;">Supporter Perks &rarr;</a>
           <span>&bull;</span>
-          <a href="https://github.com/Spidermonkey1234/gleam-os/releases/latest" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">Changelog &rarr;</a>
+          <a href="https://github.com/motius/Motius-OS/releases/latest" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">Changelog &rarr;</a>
         </div>
       </div>
     </div>
   </section>
 
   <footer>
-    <div>&copy; Gleam Studios &middot; Built transparently on Debian 13, Cutefish Wayland, Wine, Waydroid, Darling &amp; Flathub.</div>
+    <div>&copy; 2026 MotiusOS &middot; Led by <a href="https://motius.dev" target="_blank" rel="noopener" style="color:#7DD3FC;text-decoration:none;">Ignatius</a> at motius.dev &middot; Built transparently on Debian 13, Cutefish Wayland, Wine, Waydroid, Darling &amp; Flathub.</div>
     <div class="foot-links">
-      <a href="https://github.com/Spidermonkey1234/gleam-os" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://www.youtube.com/@GleamOS" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://github.com/motius/Motius-OS" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.youtube.com/@MotiusOS" target="_blank" rel="noopener">YouTube</a>
       <a href="https://discord.gg/AKMgthDxMZ" target="_blank" rel="noopener">Discord</a>
       <a href="#donate" onclick="openDonateModal(); return false;" style="color:#A7F3D0;font-weight:800;">&#9829; Donate</a>
     </div>
@@ -959,60 +943,41 @@
 
 
 <!-- FLOATING ALWAYS-VISIBLE DONATE PILL -->
-<button class="float-donate-btn" type="button" onclick="openDonateModal()" aria-label="Donate to GleamOS">
+<button class="float-donate-btn" type="button" onclick="openDonateModal()" aria-label="Donate to MotiusOS">
   <span>&#9829;</span> <span>Donate</span>
 </button>
 
-<!-- 1-CLICK STRIPE DONATE MODAL -->
+<!-- 1-CLICK BUY-ME-A-SODA DONATE MODAL -->
 <div class="donate-modal-backdrop" id="donate-modal" onclick="if(event.target===this) closeDonateModal()">
   <div class="donate-modal" role="dialog" aria-modal="true" aria-labelledby="dm-title">
     <button class="donate-modal-close" type="button" onclick="closeDonateModal()" aria-label="Close">&times;</button>
-    <span class="b-tag" style="background:rgba(99,91,255,0.22);border-color:rgba(165,180,252,0.55);color:#C7D2FE;margin-bottom:10px;display:inline-block;">100% Voluntary &middot; Keeps GleamOS $0 Forever</span>
-    <h3 id="dm-title">Support Gleam Studios</h3>
-    <p>Pick any amount below to open secure 1-click Stripe checkout (Apple Pay, Google Pay, or Card). You can add your Discord/YouTube handle &amp; reason for donating at checkout!</p>
+    <span class="b-tag" style="background:rgba(99,91,255,0.22);border-color:rgba(165,180,252,0.55);color:#C7D2FE;margin-bottom:10px;display:inline-block;">100% Voluntary &middot; Keeps MotiusOS $0 Forever</span>
+    <h3 id="dm-title">Support MotiusOS</h3>
+    <p>100% voluntary — one click opens <strong>Buy Me Soda</strong> where you can tip any amount with no account. Leave a note (Discord/YouTube handle) with your tip for an optional release-notes shout-out!</p>
 
-    <div class="direct-donate-grid">
-      <a class="dd-card" href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06" target="_blank" rel="noopener">
-        <strong>$5</strong>
-        <span>Buy a Coffee &rarr;</span>
-      </a>
-      <a class="dd-card" href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07" target="_blank" rel="noopener">
-        <strong>$10</strong>
-        <span>Supporter &rarr;</span>
-      </a>
-      <a class="dd-card" href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08" target="_blank" rel="noopener">
-        <strong>$25</strong>
-        <span>Hardware Hero &rarr;</span>
-      </a>
-      <a class="dd-card dd-custom" href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05" target="_blank" rel="noopener">
-        <strong>Custom $</strong>
-        <span>Enter Any Amount &rarr;</span>
-      </a>
-    </div>
+    <a class="dd-card dd-custom" style="display:block;text-align:center;padding:22px;" href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13" target="_blank" rel="noopener">
+      <strong>&#9829; Buy Me a Soda</strong>
+      <span>Any amount &middot; No account &middot; 100% optional &rarr;</span>
+    </a>
 
     <a class="btn btn-glass" style="width:100%;margin-top:4px;" href="#memberships" onclick="closeDonateModal()">
-      Or Join Monthly: Gleam+ ($4.99/mo) &amp; Gleam VIP ($12.99/mo) &rarr;
+      MotiusOS stays $0 forever &mdash; tips only fund test hardware &amp; faster updates &rarr;
     </a>
-    <div class="dm-note">100% of tips fund test laptops &amp; keep GleamOS free forever &bull; Zero paywalls</div>
+    <div class="dm-note">100% of tips fund test laptops &amp; keep MotiusOS free forever &bull; Zero paywalls</div>
   </div>
 </div>
 
 <script>
-  // ====== 1. GLEAM STUDIOS PAYMENT CONFIG (LIVE PRODUCTION) ======
+  // ====== 1. MOTIUS SUPPORT CONFIG (BUY ME SODA) ======
   const CONFIG = {
-    stripePayLink: "https://donate.stripe.com/14A9ATegSamMfmbgxibsc05",
-    stripeByAmount: {
-      5:  "https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06",
-      10: "https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07",
-      25: "https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08"
-    },
-    // Extensible monthly memberships — add higher tiers here anytime (e.g. Gleam Ultra $29.99/mo)!
+    sodaLink: "https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13",
+    // Support tiers — 100% optional one-time tips via Buy Me Soda (no subscriptions, no lock-in)
     memberships: [
       {
         style: "",
         badge: "Open Source",
         badgeStyle: "background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.18);color:#CBD5E1;",
-        name: "GleamOS Free",
+        name: "MotiusOS Free",
         desc: "The complete operating system — zero paywalls, zero ads, forever.",
         price: "$0",
         priceColor: "#fff",
@@ -1024,9 +989,10 @@
           "Full 1.85 GB ISO & 1-click Ed25519 OTA updates",
           "Windows .EXE, Android .APK, macOS .DMG & Linux",
           "All 31 built-in 4K static & live wallpapers",
+          "Parrot-class security suite (motius-security)",
           "Full public Discord community & GitHub access"
         ],
-        cta: "Download GleamOS Free",
+        cta: "Download MotiusOS Free",
         ctaClass: "btn btn-glass",
         ctaStyle: "width:100%;",
         url: "#download",
@@ -1034,57 +1000,31 @@
       },
       {
         style: "plus",
-        badge: "Basic · Most Popular",
-        badgeStyle: "background:rgba(56,189,248,0.18);border:1px solid rgba(56,189,248,0.5);color:#7DD3FC;",
-        name: "Gleam+",
-        desc: "Monthly 4K Liquid Glass drops, 7-day early betas & insider perks.",
-        price: "$4.99",
-        priceColor: "#fff",
-        per: "/ month",
-        note: "Billed monthly · Cancel anytime",
-        noteColor: "#7DD3FC",
+        badge: "Supporter · 100% Optional",
+        badgeStyle: "background:rgba(52,211,153,0.22);border:1px solid rgba(52,211,153,0.55);color:#6EE7B7;",
+        name: "Motius Supporter",
+        desc: "Fuel old-PC test hardware, security tooling & faster updates.",
+        price: "Any $",
+        priceColor: "#6EE7B7",
+        per: "/ one-time",
+        note: "Buy Me Soda · No account · No subscription",
+        noteColor: "#6EE7B7",
         chkClass: "chk-c",
         perks: [
-          "<strong>Monthly 4K Live Wallpaper Vault:</strong> 3–4 exclusive new animated wallpapers & boot splashes",
-          "<strong>7-Day Early Beta Lab:</strong> Test unreleased builds first in <code>#beta-lab</code>",
-          "<strong>2× Roadmap Vote Power</strong> on features & test PCs",
-          "Glowing <code>@Gleam+</code> Discord role + <strong>About GleamOS</strong> Hall of Supporters credit"
+          "<strong>Keep MotiusOS $0 forever</strong> — every feature stays free for everyone",
+          "<strong>Fund real test hardware:</strong> 2008&ndash;2016 laptops, Wi-Fi &amp; GPU driver fixes",
+          "<strong>Back the Parrot-class security suite</strong> &amp; faster OTA updates",
+          "Optional supporter shout-out in the release notes (leave a note with your tip)"
         ],
-        cta: "Join Gleam+ — $4.99/mo",
-        ctaClass: "btn btn-stripe",
-        ctaStyle: "width:100%;background:linear-gradient(135deg,#0284C7,#38BDF8);box-shadow:0 14px 36px rgba(56,189,248,0.34);",
-        url: "https://buy.stripe.com/00w5kD0q252sei74OAbsc09",
-        external: true
-      },
-      {
-        style: "vip",
-        badge: "VIP · Direct Access",
-        badgeStyle: "background:rgba(52,211,153,0.22);border:1px solid rgba(52,211,153,0.55);color:#6EE7B7;",
-        name: "Gleam VIP",
-        desc: "Priority 1-on-1 hardware help, monthly test requests & YouTube credits.",
-        price: "$12.99",
-        priceColor: "#6EE7B7",
-        per: "/ month",
-        note: "Billed monthly · Upgrade or cancel anytime",
-        noteColor: "#6EE7B7",
-        chkClass: "chk",
-        perks: [
-          "<strong>Everything in Gleam+</strong> (4K drops, early betas, Hall of Supporters)",
-          "<strong>Priority Hardware & Dual-Boot Support</strong> in private <code>#vip-support</code>",
-          "<strong>1 Monthly App / Hardware Test Request</strong> (.EXE, .APK, GPU or old laptop fix)",
-          "<strong>YouTube Video Credits</strong> + priority queue for &ldquo;Worst PC&rdquo; episodes",
-          "<code>@Gleam VIP</code> role, <strong>5× Votes</strong> & free <strong>Gleam Cloud Sync</strong> at launch"
-        ],
-        cta: "Join Gleam VIP — $12.99/mo",
+        cta: "&#9829; Buy Me a Soda",
         ctaClass: "btn btn-hero",
         ctaStyle: "width:100%;",
-        url: "https://buy.stripe.com/dRm6oHgp0amM8XNftebsc0d",
+        url: "https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13",
         external: true
       }
     ],
-    venmoUser: "",
     fallbackVersion: "1.3.0",
-    fallbackIso: "https://github.com/Spidermonkey1234/gleam-os/releases/download/v1.3.0/gleam-os-1.3.0-amd64.iso"
+    fallbackIso: "https://github.com/motius/Motius-OS/releases/download/v1.3.0/motius-os-1.3.0-amd64.iso"
   };
 
   // Render Membership Cards dynamically from CONFIG.memberships (auto-scales for future higher tiers!)
@@ -1143,7 +1083,7 @@
     requestAnimationFrame(frame);
   })();
 
-  // ====== 3. INTERACTIVE GLEAMOS DESKTOP SIMULATOR ======
+  // ====== 3. INTERACTIVE MOTIUSOS DESKTOP SIMULATOR ======
   const WP_MAP = {
     aurora: "./assets/bg-aurora.jpg",
     dark: "./assets/bg-dark.jpg",
@@ -1188,11 +1128,12 @@
   updateClock(); setInterval(updateClock, 30000);
 
   const SPOT_DATA = [
-    { name: "Sober (Roblox)", desc: "Play Roblox natively on GleamOS at high FPS", tag: "GAMING", keys: "roblox sober game play" },
+    { name: "Sober (Roblox)", desc: "Play Roblox natively on MotiusOS at high FPS", tag: "GAMING", keys: "roblox sober game play" },
     { name: "Windows .EXE Launcher", desc: "Wine 10 + Auto-Self-Heal sandboxed runner", tag: "WINDOWS", keys: "exe msi windows wine game" },
     { name: "Android .APK (Waydroid)", desc: "Native Android apps & games — 0 MB idle RAM", tag: "ANDROID", keys: "apk android waydroid phone mobile" },
     { name: "macOS .DMG / .APP Sync", desc: "Darling 2026 + automatic Launchpad & icon sync", tag: "MACOS", keys: "mac dmg app darling apple" },
-    { name: "Gleam Updater", desc: "1-click Ed25519 signed OTA updates + rollback", tag: "SYSTEM", keys: "update ota version gleam ram" }
+    { name: "Motius Updater", desc: "1-click Ed25519 signed OTA updates + rollback", tag: "SYSTEM", keys: "update ota version motius ram" },
+    { name: "Motius Security", desc: "Parrot-class toolkit: Nmap, Wireshark, Lynis audits & 1-click hardening", tag: "SECURITY", keys: "security nmap parrot wireshark audit harden firewall" }
   ];
 
   function renderSimApp(app) {
@@ -1204,7 +1145,7 @@
 
     if (app === "spotlight") {
       win.innerHTML = `
-        <div class="sim-wbar"><span>Gleam Spotlight &mdash; Press Super / Win Key</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#10B981"></span></div></div>
+        <div class="sim-wbar"><span>Motius Spotlight &mdash; Press Super / Win Key</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#10B981"></span></div></div>
         <div class="sim-wbody">
           <div class="spot-input-wrap">
             <span style="color:#38BDF8;font-weight:900;">&#8981;</span>
@@ -1222,7 +1163,7 @@
       document.getElementById("spot-q").addEventListener("input", e => drawSpot(e.target.value));
     } else if (app === "store") {
       win.innerHTML = `
-        <div class="sim-wbar"><span>Gleam Store &mdash; Native GTK3 + Flathub</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#38BDF8"></span></div></div>
+        <div class="sim-wbar"><span>Motius Store &mdash; Native GTK3 + Flathub</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#38BDF8"></span></div></div>
         <div class="sim-wbody">
           <div class="store-list">
             <div class="store-row"><div><strong>Sober (Roblox)</strong><small>Native high-FPS Roblox</small></div><button class="store-inst" onclick="this.textContent='Installed'">Install</button></div>
@@ -1233,12 +1174,12 @@
         </div>`;
     } else if (app === "terminal") {
       win.innerHTML = `
-        <div class="sim-wbar"><span>Terminal &mdash; gleam-os 1.3.0</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#EF4444"></span></div></div>
+        <div class="sim-wbar"><span>Terminal &mdash; motius-os 1.3.0</span><div class="sim-dots"><span style="background:#64748B"></span><span style="background:#64748B"></span><span style="background:#EF4444"></span></div></div>
         <div class="sim-wbody mono" style="font-size:13.5px;line-height:1.7;color:#E2E8F0;">
-          <div><span style="color:#38BDF8;">user@gleamos</span>:~$ free -h</div>
+          <div><span style="color:#38BDF8;">user@motiusos</span>:~$ free -h</div>
           <div style="color:#94A3B8;">Mem: &nbsp; 1.9Gi total &nbsp;&bull;&nbsp; <span style="color:#34D399;font-weight:700;">350Mi used</span> &nbsp;&bull;&nbsp; 1.5Gi available</div>
-          <div style="margin-top:8px;"><span style="color:#38BDF8;">user@gleamos</span>:~$ gleam update</div>
-          <div style="color:#6EE7B7;">&#10003; Ed25519 signature verified &middot; GleamOS 1.3.0 is up to date!</div>
+          <div style="margin-top:8px;"><span style="color:#38BDF8;">user@motiusos</span>:~$ motius update</div>
+          <div style="color:#6EE7B7;">&#10003; Ed25519 signature verified &middot; MotiusOS 1.3.0 is up to date!</div>
           <div style="color:#7DD3FC;">&#10003; Wine 10 Auto-Heal &middot; Waydroid Binder &middot; Darling 2026 ready</div>
         </div>`;
     } else if (app === "sysmon") {
@@ -1295,8 +1236,8 @@
 
   // ====== 5. LIVE GITHUB STATS + LATEST RELEASE AUTO-SYNC ======
   Promise.all([
-    fetch("https://api.github.com/repos/Spidermonkey1234/gleam-os").then(r => r.ok ? r.json() : null),
-    fetch("https://api.github.com/repos/Spidermonkey1234/gleam-os/releases").then(r => r.ok ? r.json() : null)
+    fetch("https://api.github.com/repos/motius/Motius-OS").then(r => r.ok ? r.json() : null),
+    fetch("https://api.github.com/repos/motius/Motius-OS/releases").then(r => r.ok ? r.json() : null)
   ]).then(([repo, rels]) => {
     let totalDl = 0;
     if (Array.isArray(rels) && rels.length) {
@@ -1306,13 +1247,13 @@
       const iso = (latest.assets || []).find(a => a.name.endsWith(".iso"));
       document.getElementById("nav-ver").textContent = "v" + ver;
       document.getElementById("dl-ver").textContent = ver;
-      document.getElementById("sim-ver-label").textContent = "GleamOS " + ver;
+      document.getElementById("sim-ver-label").textContent = "MotiusOS " + ver;
       if (iso) {
         const gb = (iso.size / (1024 ** 3)).toFixed(2);
         const b1 = document.getElementById("iso-direct-btn");
         if (b1) {
           b1.href = iso.browser_download_url;
-          b1.textContent = `Download GleamOS ${ver} ISO (${gb} GB) — 100% Free`;
+          b1.textContent = `Download MotiusOS ${ver} ISO (${gb} GB) — 100% Free`;
         }
       }
       if (totalDl >= 100) {
@@ -1321,7 +1262,7 @@
       }
       const stars = repo && repo.stargazers_count ? ` · ${repo.stargazers_count.toLocaleString()} GitHub Stars` : "";
       const dlTxt = totalDl >= 100 ? ` · ${totalDl.toLocaleString()}+ Downloads` : "";
-      document.getElementById("kicker-stats").textContent = `GleamOS ${ver} Out Now${dlTxt}${stars} · $0 Forever`;
+      document.getElementById("kicker-stats").textContent = `MotiusOS ${ver} Out Now${dlTxt}${stars} · $0 Forever`;
     }
   }).catch(() => {});
 

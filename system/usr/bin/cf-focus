@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-focus — Game-Aware Background Freezer for GleamOS 1.2.3
+# cf-focus — Game-Aware Background Freezer for MotiusOS 1.2.3
 # Freezes heavy background apps (browsers, IDEs, indexers) while a game runs
 # so CPU, RAM bandwidth & disk I/O go to your game, while preserving voice chat
 # and ancestor processes. Cleanly unfreezes everything on exit.
@@ -11,7 +11,7 @@ FREEZE_REGEX='^(chromium|chrome|firefox|firefox-esr|brave|brave-browser|slack|co
 
 usage() {
     cat <<'EOF'
-cf-focus — GleamOS Game Focus & Background Freezer
+cf-focus — MotiusOS Game Focus & Background Freezer
 
 Usage:
   cf-focus run <command> [args...]   Freeze background apps, run game with GameMode, unfreeze on exit

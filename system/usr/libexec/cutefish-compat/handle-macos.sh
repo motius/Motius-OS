@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.4 — macOS App Layer (Darling 2026 + /Applications & Launchpad Sync)
+# MotiusOS 1.2.4 — macOS App Layer (Darling 2026 + /Applications & Launchpad Sync)
 # Fixes:
 #   - Downloads latest Darling 2026 debs_*.zip (darling-core + darling-system + darling-cli)
 #     which installs 100% cleanly on Debian 13 Trixie (no broken 2023 Ubuntu .deb!)
 #   - Installs .dmg .app bundles directly into /Applications (and ~/Applications) and triggers
-#     gleam-sync-apps so they IMMEDIATELY show up in BOTH Applications folders, Launchpad & Spotlight!
+#     motius-sync-apps so they IMMEDIATELY show up in BOTH Applications folders, Launchpad & Spotlight!
 #   - Retargets macOS /Applications symlinks inside extracted .dmgs cleanly
 #   - Detects native Linux ELF executables vs Mach-O macOS binaries & Live USB overlayfs limits
 
@@ -132,7 +132,7 @@ install_app_to_applications() {
     fi
 
     # Immediately mirror between /Applications <-> ~/Applications and create Launchpad/Spotlight icon!
-    /usr/bin/gleam-sync-apps >/dev/null 2>&1 || true
+    /usr/bin/motius-sync-apps >/dev/null 2>&1 || true
     printf '%s' "$dst_app"
 }
 
@@ -147,12 +147,12 @@ run_app_bundle() {
             cf_notify "Native Linux Build Available" "Google Antigravity has a fast native Linux .deb at antigravity.google/download (macOS GUI apps are experimental in Darling)."
             ;;
         *visual*studio*code*.app|*vscode*.app|*discord*.app|*spotify*.app|*chrome*.app|*obsidian*.app)
-            cf_notify "Native Linux Build Available" "A native Linux version of ${app_base%.app} is available in Gleam Store — attempting macOS launch..."
+            cf_notify "Native Linux Build Available" "A native Linux version of ${app_base%.app} is available in Motius Store — attempting macOS launch..."
             ;;
     esac
 
     # Ensure it is indexed in Applications & Launchpad
-    /usr/bin/gleam-sync-apps >/dev/null 2>&1 || true
+    /usr/bin/motius-sync-apps >/dev/null 2>&1 || true
 
     local macos_bin_dir="$app_dir/Contents/MacOS"
     if [[ ! -d "$macos_bin_dir" ]]; then
@@ -197,7 +197,7 @@ except Exception:
 
     ensure_darling_ready
     if is_live_overlay; then
-        cf_notify "Install GleamOS First" "Darling macOS container requires an installed disk (Linux blocks nested overlayfs on Live USB). ${app_base} has been saved in Applications."
+        cf_notify "Install MotiusOS First" "Darling macOS container requires an installed disk (Linux blocks nested overlayfs on Live USB). ${app_base} has been saved in Applications."
         exit 1
     fi
 
@@ -212,7 +212,7 @@ except Exception:
             echo ""
             echo "Note: Upstream Darling currently supports macOS CLI tools and simpler Mach-O binaries."
             echo "Modern Cocoa/Metal/Electron macOS GUI apps should be installed via their native Linux"
-            echo "(.deb / Flatpak / Gleam Store) or Windows (.exe) builds."
+            echo "(.deb / Flatpak / Motius Store) or Windows (.exe) builds."
         fi
         exit "$rc"
     ' _ "$dpath"
@@ -245,12 +245,12 @@ case "$LOWER" in
     *.pkg)
         ensure_darling_ready
         if is_live_overlay; then
-            cf_notify "Install GleamOS First" "Darling macOS .pkg installation requires an installed disk (cannot nest overlayfs on Live USB)."
+            cf_notify "Install MotiusOS First" "Darling macOS .pkg installation requires an installed disk (cannot nest overlayfs on Live USB)."
             exit 1
         fi
         DPATH=$(to_darling_path "$TARGET")
         cf_run_in_terminal "Install macOS Package (Darling)" darling shell installer -pkg "$DPATH" -target /
-        /usr/bin/gleam-sync-apps >/dev/null 2>&1 || true
+        /usr/bin/motius-sync-apps >/dev/null 2>&1 || true
         cf_notify "macOS Package Installed" "Synced newly installed apps into Applications & Launchpad!"
         ;;
     *.dmg)
@@ -279,7 +279,7 @@ case "$LOWER" in
                 ensure_darling_ready
                 DPATH=$(to_darling_path "$PKG_FILE")
                 cf_run_in_terminal "Install macOS Package (Darling)" darling shell installer -pkg "$DPATH" -target /
-                /usr/bin/gleam-sync-apps >/dev/null 2>&1 || true
+                /usr/bin/motius-sync-apps >/dev/null 2>&1 || true
             else
                 # Preserve extracted files in ~/Downloads if no .app/.pkg found
                 OUT_KEEP="$HOME/Downloads/$(basename -- "$TARGET" .dmg)-extracted"

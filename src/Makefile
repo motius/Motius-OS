@@ -5,35 +5,35 @@ GTK_LIBS := $(shell pkg-config --libs gtk+-3.0)
 GIO_CFLAGS := $(shell pkg-config --cflags gio-2.0)
 GIO_LIBS := $(shell pkg-config --libs gio-2.0)
 
-BINARIES := gleamd gleam-glass-ui gleam-store-ui gleam-update-ui gleam-webapps-ui \
-            gleam-boot-ui gleam-bench-ui gleam-welcome-ui
+BINARIES := motiusd motius-glass-ui motius-store-ui motius-update-ui motius-webapps-ui \
+            motius-boot-ui motius-bench-ui motius-welcome-ui
 
 .PHONY: all clean
 
 all: $(BINARIES)
 
-gleamd: gleamd.c
+motiusd: motiusd.c
 	$(CC) $(CFLAGS) -o $@ $< $(GIO_CFLAGS) $(GIO_LIBS)
 
-gleam-glass-ui: gleam-glass-ui.c
+motius-glass-ui: motius-glass-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS) -lm
 
-gleam-store-ui: gleam-store-ui.c
+motius-store-ui: motius-store-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS)
 
-gleam-update-ui: gleam-update-ui.c
+motius-update-ui: motius-update-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS)
 
-gleam-webapps-ui: gleam-webapps-ui.c
+motius-webapps-ui: motius-webapps-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS)
 
-gleam-boot-ui: gleam-boot-ui.c
+motius-boot-ui: motius-boot-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS)
 
-gleam-bench-ui: gleam-bench-ui.c
+motius-bench-ui: motius-bench-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS) -lm
 
-gleam-welcome-ui: gleam-welcome-ui.c
+motius-welcome-ui: motius-welcome-ui.c
 	$(CC) $(CFLAGS) -o $@ $< $(GTK_CFLAGS) $(GTK_LIBS)
 
 clean:

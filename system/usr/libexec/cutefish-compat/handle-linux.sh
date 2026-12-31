@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.3 — Native Linux App Handler (.AppImage, .flatpakref, appstream://, .deb, .rpm, .jar, .sh)
+# MotiusOS 1.2.3 — Native Linux App Handler (.AppImage, .flatpakref, appstream://, .deb, .rpm, .jar, .sh)
 
 # shellcheck source=/usr/libexec/cutefish-compat/common.sh
 source /usr/libexec/cutefish-compat/common.sh
@@ -97,7 +97,7 @@ case "$LOWER" in
         if [[ -e /dev/fuse ]]; then
             # Only fallback to --appimage-extract-and-run if FUSE fails immediately (<3s)!
             start_ts=$(date +%s)
-            err_log=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/gleam-appimage.XXXXXX")
+            err_log=$(mktemp "${XDG_RUNTIME_DIR:-/tmp}/motius-appimage.XXXXXX")
             set +e
             "$ABS_TARGET" "$@" 2>"$err_log"
             rc=$?
@@ -121,7 +121,7 @@ case "$LOWER" in
             exit 1
         fi
         flatpak remote-add --if-not-exists --user flathub https://dl.flathub.org/repo/flathub.flatpakrepo 2>/dev/null || true
-        cf_run_in_terminal "Install from Gleam Store: ${APP_ID}" bash -c '
+        cf_run_in_terminal "Install from Motius Store: ${APP_ID}" bash -c '
             set -euo pipefail
             echo "Installing $1 from Flathub..."
             flatpak install --user -y flathub "$1"
@@ -159,7 +159,7 @@ case "$LOWER" in
                 distrobox list 2>/dev/null | grep -qw fedora || distrobox create --yes --name fedora --image fedora:latest
                 distrobox enter fedora -- sudo dnf install -y "$1"
                 echo ""
-                echo "Installed inside Fedora Distrobox! To add an icon to GleamOS Launchpad, run:"
+                echo "Installed inside Fedora Distrobox! To add an icon to MotiusOS Launchpad, run:"
                 echo "  distrobox enter fedora -- distrobox-export --app <app-name>"
             ' _ "$(realpath "$TARGET")"
         else
@@ -170,7 +170,7 @@ case "$LOWER" in
                 (cd "$out_dir" && rpm2cpio "$1" | cpio -idmv)
                 echo ""
                 echo "Extracted to: $out_dir"
-                echo "Tip: For full Fedora RPM install, run: gleam enable distrobox"
+                echo "Tip: For full Fedora RPM install, run: motius enable distrobox"
                 xdg-open "$out_dir" >/dev/null 2>&1 || true
             ' _ "$(realpath "$TARGET")"
         fi

@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # cf-boot-win — One-shot reboot into Windows (UEFI efibootmgr OR BIOS grub-reboot),
-# automatically returning to GleamOS on the next reboot.
+# automatically returning to MotiusOS on the next reboot.
 export PATH="/usr/sbin:/sbin:/usr/bin:/bin:${PATH:-}"
 
 run_root() {

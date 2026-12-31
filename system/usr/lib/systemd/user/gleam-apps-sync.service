@@ -1,6 +1,0 @@
-[Unit]
-Description=Sync Applications folder (.app bundles) into Launchpad & Spotlight
-
-[Service]
-Type=oneshot
-ExecStart=/usr/bin/gleam-sync-apps

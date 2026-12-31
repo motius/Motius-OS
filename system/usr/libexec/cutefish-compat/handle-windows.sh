@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.4 — Rock-Solid 32-bit + 64-bit Windows (.exe / .msi / .bat / .lnk) Layer
+# MotiusOS 1.2.4 — Rock-Solid 32-bit + 64-bit Windows (.exe / .msi / .bat / .lnk) Layer
 # Fixes:
 #   - Removes gamemoderun LD_PRELOAD breakage on 32-bit Wine (no more libgamemodeauto.so.0 errors!)
 #   - Synchronous flock-locked headless prefix init (eliminates cutefish-terminal race!)
@@ -53,7 +53,7 @@ ensure_wine_installed() {
 }
 
 setup_gaming() {
-    cf_run_in_terminal "Setup GleamOS PC Gaming Stack" bash -c '
+    cf_run_in_terminal "Setup MotiusOS PC Gaming Stack" bash -c '
         set -euo pipefail
         echo "Setting up PC Gaming Layer (Steam + Heroic + Bottles + DXVK + GameMode + MangoHud)..."
         sudo dpkg --add-architecture i386
@@ -72,7 +72,7 @@ setup_gaming() {
         echo "Installing Bottles (Advanced Windows .EXE & Game Manager)..."
         flatpak install --user -y flathub com.usebottles.bottles || true
         echo ""
-        echo "Gaming Stack Ready! Press Win+G (gleam boost) for max FPS."
+        echo "Gaming Stack Ready! Press Win+G (motius boost) for max FPS."
     '
 }
 
@@ -164,15 +164,15 @@ init_prefix() {
         fi
     fi
 
-    # Enforce GleamOS Windows App Folder Sandbox and purge any leftover Y:\ mapping
+    # Enforce MotiusOS Windows App Folder Sandbox and purge any leftover Y:\ mapping
     rm -f "$WINEPREFIX/dosdevices/y:" 2>/dev/null || true
-    /usr/bin/gleam-wine-sandbox apply 2>/dev/null || true
+    /usr/bin/motius-wine-sandbox apply 2>/dev/null || true
 
     flock -u 8
     exec 8>&-
 
     if ! prefix_is_healthy; then
-        cf_notify "Windows Layer Error" "Could not initialize Wine prefix (kernel32.dll missing). Run: gleam doctor --fix"
+        cf_notify "Windows Layer Error" "Could not initialize Wine prefix (kernel32.dll missing). Run: motius doctor --fix"
         exit 1
     fi
 
@@ -219,7 +219,7 @@ case "${BASE_NAME,,}" in
         cf_notify "Native Linux Version Available" "Google Antigravity has a faster native Linux .deb package at antigravity.google/download — still launching Windows .EXE..."
         ;;
     *discord*setup*.exe|*spotify*setup*.exe|*steam*setup*.exe|*chrome*setup*.exe|*vscode*.exe|*code*setup*.exe|*obsidian*.exe)
-        cf_notify "Native App Tip" "A faster native Linux version of ${BASE_NAME%.*} is available in Gleam Store — launching Windows .EXE now..."
+        cf_notify "Native App Tip" "A faster native Linux version of ${BASE_NAME%.*} is available in Motius Store — launching Windows .EXE now..."
         ;;
 esac
 
@@ -234,9 +234,9 @@ TARGET_DIR=$(dirname "$ABS_TARGET")
 LAUNCH_TARGET="$ABS_TARGET"
 TEMP_Y_MAPPED=0
 if [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
-    LOG_FILE="${XDG_RUNTIME_DIR}/gleam-wine-$$.log"
+    LOG_FILE="${XDG_RUNTIME_DIR}/motius-wine-$$.log"
 else
-    LOG_FILE="${CF_CACHE_DIR}/gleam-wine-$$.log"
+    LOG_FILE="${CF_CACHE_DIR}/motius-wine-$$.log"
 fi
 
 cleanup() {
@@ -291,9 +291,9 @@ run_wine_checked() {
             tail -n 35 "$3" 2>/dev/null || true
             echo ""
             echo "Quick fixes you can try:"
-            echo "  1. If this app needs .NET / VC++ / WebView2 / Electron: open Gleam Store -> install Bottles (runs complex Windows apps & games)."
-            echo "  2. If the installer needs full disk access: run  gleam sandbox disable  and double-click again."
-            echo "  3. For native Linux apps (Antigravity, VS Code, Discord, Chrome, Steam, Spotify, Roblox): install the Linux .deb or use Gleam Store!"
+            echo "  1. If this app needs .NET / VC++ / WebView2 / Electron: open Motius Store -> install Bottles (runs complex Windows apps & games)."
+            echo "  2. If the installer needs full disk access: run  motius sandbox disable  and double-click again."
+            echo "  3. For native Linux apps (Antigravity, VS Code, Discord, Chrome, Steam, Spotify, Roblox): install the Linux .deb or use Motius Store!"
         ' _ "$ABS_TARGET" "$EXIT_CODE" "$LOG_FILE"
     fi
 }

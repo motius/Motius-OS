@@ -1,0 +1,253 @@
+#!/usr/bin/env bash
+# MotiusOS 1.2.3 Wallpaper & Live Video Controller
+# Usage:
+#   motius-wallpaper                    -> Open Motius Wallpaper Studio UI
+#   motius-wallpaper set-static PATH    -> Switch to static wallpaper (stops live daemon)
+#   motius-wallpaper set-video PATH     -> Start/reload hardware-decoded live video wallpaper
+#   motius-wallpaper set-auto 1|0       -> Enable/disable automatic Light/Dark wallpaper sync
+#   motius-wallpaper set-battery 1|0    -> Enable/disable auto-pause on laptop battery
+#   motius-wallpaper stop-daemon        -> Cleanly stop the live video wallpaper daemon
+#   motius-wallpaper apply              -> Apply saved ~/.config/motius/wallpaper.conf
+#   motius-wallpaper sync-daemon        -> Resilient background listener for Theme & Settings changes
+set -euo pipefail
+
+# shellcheck source=/usr/libexec/cutefish-compat/common.sh
+source /usr/libexec/cutefish-compat/common.sh
+cf_init_wayland_env
+
+CONF_DIR="${HOME}/.config/motius"
+CONF="${CONF_DIR}/wallpaper.conf"
+WP_LIGHT_STATIC="/usr/share/backgrounds/cutefishos/motius-light.png"
+WP_DARK_STATIC="/usr/share/backgrounds/cutefishos/motius-dark.png"
+WP_LIGHT_VIDEO="/usr/share/backgrounds/cutefishos/motius-light-live.mp4"
+WP_DARK_VIDEO="/usr/share/backgrounds/cutefishos/motius-dark-live.mp4"
+DAEMON="/usr/libexec/cutefish-compat/motius-wallpaper-daemon"
+UI="/usr/libexec/cutefish-compat/motius-wallpaper-ui"
+SELF_STAMP="${XDG_RUNTIME_DIR:-/tmp}/motius-wp-self"
+
+mkdir -p "$CONF_DIR" "${HOME}/.local/share/motius/wallpapers"
+
+is_dark_mode() {
+    gdbus call --session --dest org.cutefish.Services \
+        --object-path /org/cutefish/Services/Appearance \
+        --method org.freedesktop.DBus.Properties.Get \
+        org.cutefish.Services.Appearance isDarkMode 2>/dev/null | grep -q "true"
+}
+
+is_lite_or_boost() {
+    if [[ -f "${XDG_RUNTIME_DIR:-/tmp}/motius-boost.active" ]]; then
+        return 0
+    fi
+    gdbus call --session --dest org.cutefish.Services \
+        --object-path /org/cutefish/Services/Appearance \
+        --method org.freedesktop.DBus.Properties.Get \
+        org.cutefish.Services.Appearance reduceTransparency 2>/dev/null | grep -q "true"
+}
+
+get_current_dbus_wallpaper() {
+    gdbus call --session --dest org.cutefish.Services \
+        --object-path /org/cutefish/Services/Appearance \
+        --method org.freedesktop.DBus.Properties.Get \
+        org.cutefish.Services.Appearance wallpaper 2>/dev/null \
+        | sed -nE "s/.*'([^']+)'.*/\1/p" | awk 'NR==1{print; exit}' || true
+}
+
+read_conf() {
+    MODE="static"
+    PRESET="light"
+    AUTO_SYNC="1"
+    PAUSE_ON_BATTERY="1"
+    VIDEO="$WP_LIGHT_VIDEO"
+    STATIC="$WP_LIGHT_STATIC"
+    if [[ -f "$CONF" ]]; then
+        while IFS='=' read -r k v; do
+            case "$k" in
+                mode) MODE="$v" ;;
+                preset) PRESET="$v" ;;
+                auto_sync) AUTO_SYNC="$v" ;;
+                pause_on_battery) PAUSE_ON_BATTERY="$v" ;;
+                video) VIDEO="$v" ;;
+                static) STATIC="$v" ;;
+            esac
+        done < "$CONF"
+    fi
+}
+
+write_conf() {
+    local tmp="${CONF}.tmp.$$"
+    cat > "$tmp" <<EOF
+mode=${MODE}
+preset=${PRESET}
+auto_sync=${AUTO_SYNC}
+pause_on_battery=${PAUSE_ON_BATTERY}
+video=${VIDEO}
+static=${STATIC}
+EOF
+    mv -f "$tmp" "$CONF"
+}
+
+apply_static_dbus() {
+    local img="$1"
+    [[ -f "$img" ]] || return 0
+    date +%s > "$SELF_STAMP"
+    gdbus call --session --dest org.cutefish.Services \
+        --object-path /org/cutefish/Services/Appearance \
+        --method org.cutefish.Services.Appearance.setWallpaper "$img" >/dev/null 2>&1 || true
+}
+
+stop_video_daemon() {
+    systemctl --user stop motius-wallpaper.service 2>/dev/null || true
+    pkill -u "$UID" -x motius-wallpaper-daemon 2>/dev/null || true
+}
+
+start_or_reload_video() {
+    local vid="$1"
+    [[ -f "$vid" ]] || return 1
+    if pgrep -u "$UID" -x motius-wallpaper-daemon >/dev/null 2>&1; then
+        pkill -USR1 -u "$UID" -x motius-wallpaper-daemon 2>/dev/null || true
+    elif systemctl --user list-unit-files motius-wallpaper.service >/dev/null 2>&1; then
+        systemctl --user restart motius-wallpaper.service 2>/dev/null || \
+            nohup "$DAEMON" "$vid" >"${XDG_RUNTIME_DIR:-/tmp}/motius-wallpaper.log" 2>&1 </dev/null &
+    else
+        nohup "$DAEMON" "$vid" >"${XDG_RUNTIME_DIR:-/tmp}/motius-wallpaper.log" 2>&1 </dev/null &
+    fi
+}
+
+cmd="${1:-ui}"
+shift || true
+
+case "$cmd" in
+    ui|"")
+        exec "$UI"
+        ;;
+    stop-daemon)
+        stop_video_daemon
+        ;;
+    set-static)
+        img="${1:-$WP_LIGHT_STATIC}"
+        read_conf
+        MODE="static"
+        STATIC="$img"
+        case "$img" in
+            *motius-dark*)  PRESET="dark" ;;
+            *motius-light*) PRESET="light" ;;
+            *)             PRESET="custom" ;;
+        esac
+        write_conf
+        stop_video_daemon
+        apply_static_dbus "$img"
+        ;;
+    set-video)
+        vid="${1:-$WP_LIGHT_VIDEO}"
+        read_conf
+        MODE="video"
+        VIDEO="$vid"
+        case "$vid" in
+            *motius-dark-live*)  PRESET="dark";   STATIC="$WP_DARK_STATIC" ;;
+            *motius-light-live*) PRESET="light";  STATIC="$WP_LIGHT_STATIC" ;;
+            *)                  PRESET="custom"; STATIC="$WP_DARK_STATIC" ;;
+        esac
+        write_conf
+        apply_static_dbus "$STATIC"
+        start_or_reload_video "$vid"
+        ;;
+    set-auto)
+        val="${1:-1}"
+        read_conf
+        AUTO_SYNC="$val"
+        write_conf
+        ;;
+    set-battery)
+        val="${1:-1}"
+        read_conf
+        PAUSE_ON_BATTERY="$val"
+        write_conf
+        if pgrep -u "$UID" -x motius-wallpaper-daemon >/dev/null 2>&1; then
+            pkill -USR1 -u "$UID" -x motius-wallpaper-daemon 2>/dev/null || true
+        fi
+        ;;
+    apply)
+        read_conf
+        if [[ "$AUTO_SYNC" == "1" && "$PRESET" != "custom" ]]; then
+            if is_dark_mode; then
+                PRESET="dark"
+                STATIC="$WP_DARK_STATIC"
+                VIDEO="$WP_DARK_VIDEO"
+            else
+                PRESET="light"
+                STATIC="$WP_LIGHT_STATIC"
+                VIDEO="$WP_LIGHT_VIDEO"
+            fi
+            write_conf
+        fi
+        apply_static_dbus "$STATIC"
+        if [[ "$MODE" == "video" && -f "$VIDEO" ]] && ! is_lite_or_boost; then
+            start_or_reload_video "$VIDEO"
+        else
+            stop_video_daemon
+        fi
+        ;;
+    sync-daemon)
+        # Single-instance guard via flock
+        exec 9>"${XDG_RUNTIME_DIR:-/tmp}/motius-wallpaper-sync.lock"
+        flock -n 9 || exit 0
+
+        sleep 1
+        "$0" apply || true
+
+        # Resilient reconnect loop in case org.cutefish.Services restarts
+        while true; do
+            while IFS= read -r line; do
+                if [[ "$line" == *"wallpaperChanged"* ]]; then
+                    if [[ "$line" == *"00-motius-live-video.png"* ]]; then
+                        read_conf
+                        apply_static_dbus "${STATIC:-$WP_LIGHT_STATIC}"
+                        if ! pgrep -u "$UID" -x motius-wallpaper-ui >/dev/null 2>&1; then
+                            nohup "$UI" >"${XDG_RUNTIME_DIR:-/tmp}/motius-wallpaper-ui.log" 2>&1 </dev/null &
+                        fi
+                        continue
+                    fi
+                    now=$(date +%s)
+                    last=$(cat "$SELF_STAMP" 2>/dev/null || echo 0)
+                    [[ "$last" =~ ^[0-9]+$ ]] || last=0
+                    if (( now - last >= 2 )); then
+                        # Persist user's chosen Cutefish Settings wallpaper so it NEVER resets on reboot!
+                        new_wp=$(get_current_dbus_wallpaper)
+                        read_conf
+                        if [[ -n "$new_wp" && -f "$new_wp" && "$new_wp" != *"00-motius-live-video.png" ]]; then
+                            STATIC="$new_wp"
+                        fi
+                        MODE="static"
+                        PRESET="custom"
+                        write_conf
+                        stop_video_daemon
+                    fi
+                elif [[ "$line" == *"darkModeChanged"* ]]; then
+                    read_conf
+                    if [[ "$AUTO_SYNC" == "1" && "$PRESET" != "custom" ]]; then
+                        if [[ "$line" == *"true"* ]]; then
+                            PRESET="dark"
+                            STATIC="$WP_DARK_STATIC"
+                            VIDEO="$WP_DARK_VIDEO"
+                        else
+                            PRESET="light"
+                            STATIC="$WP_LIGHT_STATIC"
+                            VIDEO="$WP_LIGHT_VIDEO"
+                        fi
+                        write_conf
+                        apply_static_dbus "$STATIC"
+                        if [[ "$MODE" == "video" ]] && ! is_lite_or_boost; then
+                            start_or_reload_video "$VIDEO"
+                        fi
+                    fi
+                fi
+            done < <(gdbus monitor --session --dest org.cutefish.Services \
+                        --object-path /org/cutefish/Services/Appearance 2>/dev/null || true)
+            sleep 2
+        done
+        ;;
+    *)
+        echo "Usage: motius-wallpaper [ui|set-static PATH|set-video PATH|set-auto 1|0|set-battery 1|0|stop-daemon|apply|sync-daemon]" >&2
+        exit 1
+        ;;
+esac

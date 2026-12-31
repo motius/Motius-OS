@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-spotlight-key — Customize the global hotkey for GleamOS Spotlight Search
+# cf-spotlight-key — Customize the global hotkey for MotiusOS Spotlight Search
 
 # shellcheck source=/usr/libexec/cutefish-compat/common.sh
 source /usr/libexec/cutefish-compat/common.sh
@@ -23,7 +23,7 @@ EOF
 }
 
 reload_daemon() {
-    pkill -HUP -u "$UID" -x gleamd 2>/dev/null || true
+    pkill -HUP -u "$UID" -x motiusd 2>/dev/null || true
     if systemctl --user is-active --quiet cutefish-spotlight-hotkey.service 2>/dev/null; then
         systemctl --user kill -s HUP cutefish-spotlight-hotkey.service 2>/dev/null \
             || systemctl --user restart cutefish-spotlight-hotkey.service 2>/dev/null || true

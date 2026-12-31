@@ -1,0 +1,56 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# motius-bug-report — MotiusOS 1.2.3 1-Click Bug Reporter
+# Collects sanitized hardware & OS diagnostics, copies to clipboard, and opens
+# a pre-filled GitHub Issue on motius/Motius-OS.
+
+# shellcheck source=/usr/libexec/cutefish-compat/common.sh
+source /usr/libexec/cutefish-compat/common.sh
+cf_init_wayland_env
+
+VER=$(tr -d ' \r\n' < /etc/motius/version 2>/dev/null || echo "1.2.3")
+KERN=$(uname -r)
+TIER=$(tr -d ' \r\n' < /run/motius-tier 2>/dev/null || echo "unknown")
+VIRT=$(systemd-detect-virt --vm 2>/dev/null || true)
+[[ -n "$VIRT" ]] || VIRT="none"
+CPU=$(awk -F': ' '/model name/{print $2; exit}' /proc/cpuinfo 2>/dev/null || echo "unknown")
+RAM=$(free -h 2>/dev/null | awk '/^Mem:/{print $2}' || echo "unknown")
+GPU=$(lspci 2>/dev/null | grep -iE 'vga|3d|display' | awk 'NR==1{sub(/^[^:]+: [^:]+: /, ""); print; exit}' || echo "unknown")
+SLEEP=$(cat /sys/power/mem_sleep 2>/dev/null || echo "unknown")
+
+DIAG=$(cat <<EOF
+### System Info (Auto-Collected by MotiusOS Bug Reporter)
+- **MotiusOS Version:** ${VER}
+- **Kernel:** ${KERN}
+- **Hardware Tier:** ${TIER} (VM: ${VIRT})
+- **CPU:** ${CPU}
+- **RAM:** ${RAM}
+- **GPU:** ${GPU}
+- **Sleep Modes:** ${SLEEP}
+
+### What happened?
+(Describe the bug or glitch here)
+
+### Steps to reproduce
+1. 
+2. 
+EOF
+)
+
+if command -v wl-copy >/dev/null 2>&1 && [[ -n "${WAYLAND_DISPLAY:-}" ]]; then
+    printf '%s\n' "$DIAG" | wl-copy 2>/dev/null || true
+elif command -v xclip >/dev/null 2>&1 && [[ -n "${DISPLAY:-}" ]]; then
+    printf '%s\n' "$DIAG" | xclip -selection clipboard 2>/dev/null || true
+fi
+
+cf_notify "Bug Report Ready" "System diagnostics copied to clipboard! Opening GitHub Issues..."
+
+ENC_BODY=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.stdin.read()))' <<< "$DIAG" 2>/dev/null || true)
+URL="https://github.com/motius/Motius-OS/issues/new?title=%5BBug%5D+&body=${ENC_BODY}"
+
+if command -v xdg-open >/dev/null 2>&1; then
+    nohup xdg-open "$URL" >/dev/null 2>&1 </dev/null &
+else
+    echo "$URL"
+fi

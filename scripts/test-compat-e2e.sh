@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
-# GleamOS 1.2.4 End-to-End Real-App Compatibility Test Suite
+# MotiusOS 1.2.4 End-to-End Real-App Compatibility Test Suite
 # Mounts a disposable OverlayFS over the real live chroot (zero mutations to base chroot!),
 # syncs the latest includes.chroot, and tests EVERY compatibility layer as a non-root user.
 set -euo pipefail
 
 LOWER="/root/trixie-builder/work/iso/chroot"
 INC="/mnt/d/cutefish-flow/iso/config/includes.chroot"
-OVL="/tmp/gleam-e2e-compat-ovl"
-CACHE="/tmp/gleam-test-cache"
+OVL="/tmp/motius-e2e-compat-ovl"
+CACHE="/tmp/motius-test-cache"
 mkdir -p "$CACHE"
 
 umount -lf "$OVL/merged/dev/pts" "$OVL/merged/dev" "$OVL/merged/sys" "$OVL/merged/proc" "$OVL/merged" 2>/dev/null || true
@@ -26,8 +26,8 @@ mount -t overlay overlay -o "lowerdir=$LOWER,upperdir=$OVL/upper,workdir=$OVL/wo
 rsync -a --no-owner --no-group "$INC/" "$OVL/merged/"
 find "$OVL/merged/usr/bin" "$OVL/merged/usr/libexec/cutefish-compat" \
      "$OVL/merged/etc/modprobe.d" "$OVL/merged/usr/lib/systemd/user" \
-     -type f \( -name '*.sh' -o -name 'gleam*' -o -name 'cf-*' -o -name '*.conf' -o -name '*.path' -o -name '*.service' \) \
-     ! -name '*-ui' ! -name '*-daemon' ! -name 'gleamd' \
+     -type f \( -name '*.sh' -o -name 'motius*' -o -name 'cf-*' -o -name '*.conf' -o -name '*.path' -o -name '*.service' \) \
+     ! -name '*-ui' ! -name '*-daemon' ! -name 'motiusd' \
      -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 chmod 0755 "$OVL/merged/usr/bin/"* "$OVL/merged/usr/libexec/cutefish-compat/"* 2>/dev/null || true
 chmod 0644 "$OVL/merged/usr/libexec/cutefish-compat/common.sh" 2>/dev/null || true
@@ -55,14 +55,14 @@ chroot "$OVL/merged" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/ro
     pass() { printf "  [PASS] %s\n" "$1"; }
     fail() { printf "  [FAIL] %s\n" "$1" >&2; FAILS=$((FAILS + 1)); }
 
-    adduser --disabled-password --gecos "" gleamtest >/dev/null 2>&1 || true
+    adduser --disabled-password --gecos "" motiustest >/dev/null 2>&1 || true
 
     echo "================================================================"
-    echo "  GleamOS 1.2.4 End-to-End Compatibility Test Suite"
+    echo "  MotiusOS 1.2.4 End-to-End Compatibility Test Suite"
     echo "================================================================"
 
     echo "[TEST 1] Windows 64-bit .exe (fresh sandboxed prefix via cf-compat run)..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         /usr/bin/cf-compat run /tmp/test-apps/7z2409-x64.exe /S /D=C:\\\\7zip64
         PFX=\$HOME/.local/share/cutefish-compat/wine-prefix
@@ -76,7 +76,7 @@ chroot "$OVL/merged" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/ro
       || fail "Windows 64-bit .exe test failed!"
 
     echo "[TEST 2] Windows 32-bit .exe (WoW64 sandboxed via cf-compat run)..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         /usr/bin/cf-compat run /tmp/test-apps/7z2409.exe /S /D=C:\\\\7zip32
         PFX=\$HOME/.local/share/cutefish-compat/wine-prefix
@@ -86,7 +86,7 @@ chroot "$OVL/merged" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/ro
       || fail "Windows 32-bit .exe test failed!"
 
     echo "[TEST 3] Windows BROKEN PREFIX auto-self-heal (missing kernel32.dll -> c0000135 repro!)..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         PFX=\$HOME/.local/share/cutefish-compat/wine-prefix
         WINEPREFIX=\"\$PFX\" wineserver -k 2>/dev/null || true
@@ -99,7 +99,7 @@ chroot "$OVL/merged" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/ro
       || fail "Broken Wine prefix self-heal failed!"
 
     echo "[TEST 4] Windows .msi installer (sandboxed via handle-windows.sh)..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         PFX=\$HOME/.local/share/cutefish-compat/wine-prefix
         timeout 45 /usr/libexec/cutefish-compat/handle-windows.sh /tmp/test-apps/7z2409-x64.msi /qn INSTALLDIR=C:\\\\7zipmsi
@@ -110,7 +110,7 @@ chroot "$OVL/merged" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin HOME=/ro
       || fail "Windows .msi installer failed!"
 
     echo "[TEST 5] macOS .app Applications folder (/Applications <-> ~/Applications) + Launchpad/Icon sync..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         python3 - <<PY
 import plistlib, struct, zlib
@@ -149,21 +149,21 @@ app2 = Path.home() / \"Applications/TestMacTwo.app\"
 with (app2 / \"Contents/Info.plist\").open(\"wb\") as f:
     plistlib.dump({\"CFBundleName\": \"Test Mac Two\", \"CFBundleExecutable\": \"TestMacTwo\"}, f)
 PY
-        /usr/bin/gleam-sync-apps
+        /usr/bin/motius-sync-apps
         # Verify bidirectional visibility across BOTH /Applications and ~/Applications!
         test -d /Applications/TestMacOne.app
         test -d \"\$HOME/Applications/TestMacOne.app\"
         test -d /Applications/TestMacTwo.app
         test -d \"\$HOME/Applications/TestMacTwo.app\"
         # Verify Launchpad/Spotlight .desktop entries & extracted PNG icon!
-        ls \"\$HOME/.local/share/applications/gleam-macos-test-mac-one\"*.desktop >/dev/null
-        ls \"\$HOME/.local/share/applications/gleam-macos-test-mac-two\"*.desktop >/dev/null
-        PNG=\$(ls \"\$HOME/.local/share/icons/hicolor/256x256/apps/gleam-macos-test-mac-one\"*.png)
+        ls \"\$HOME/.local/share/applications/motius-macos-test-mac-one\"*.desktop >/dev/null
+        ls \"\$HOME/.local/share/applications/motius-macos-test-mac-two\"*.desktop >/dev/null
+        PNG=\$(ls \"\$HOME/.local/share/icons/hicolor/256x256/apps/motius-macos-test-mac-one\"*.png)
         file \"\$PNG\" | grep -q \"PNG image data\"
         # Verify delete cleanup!
         rm -rf /Applications/TestMacOne.app \"\$HOME/Applications/TestMacOne.app\"
-        /usr/bin/gleam-sync-apps
-        test ! -e \"\$HOME/.local/share/applications/gleam-macos-test-mac-one-testmacone.desktop\"
+        /usr/bin/motius-sync-apps
+        test ! -e \"\$HOME/.local/share/applications/motius-macos-test-mac-one-testmacone.desktop\"
     " && pass "macOS /Applications <-> ~/Applications mirroring, binary plist, .icns PNG & Launchpad sync verified!" \
       || fail "macOS Applications sync failed!"
 
@@ -186,14 +186,14 @@ PY
     apt-get install -y --no-install-recommends waydroid >/dev/null
     test -x /usr/bin/waydroid \
         && command -v iptables >/dev/null \
-        && test -f /etc/modprobe.d/gleam-waydroid.conf \
-        && test -x /usr/libexec/cutefish-compat/gleam-waydroid-ctl \
+        && test -f /etc/modprobe.d/motius-waydroid.conf \
+        && test -x /usr/libexec/cutefish-compat/motius-waydroid-ctl \
         && ls /lib/modules/*/kernel/drivers/android/binder_linux.ko* >/dev/null \
         && pass "Waydroid 1.6.3 + iptables + binder_linux module + modprobe.d + ctl verified!" \
         || fail "Waydroid verification failed!"
 
     echo "[TEST 8] Linux handlers (.sh relative path, appstream:// validation, archive dotted name)..."
-    su - gleamtest -c "
+    su - motiustest -c "
         set -euo pipefail
         mkdir -p /tmp/ltest && echo hi_linux > /tmp/ltest/data.txt
         printf \"#!/bin/sh\ncat ./data.txt\n\" > /tmp/ltest/run.sh

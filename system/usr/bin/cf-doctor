@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-doctor — Self-Healing Hardware, Audio, Chromebook, USB NTFS, Wi-Fi, GPU & Performance Doctor (GleamOS 1.2.3)
+# cf-doctor — Self-Healing Hardware, Audio, Chromebook, USB NTFS, Wi-Fi, GPU & Performance Doctor (MotiusOS 1.2.3)
 export PATH="/usr/sbin:/sbin:/usr/bin:/bin:${PATH:-}"
 
 MODE="${1:-check}"
-GVER=$(tr -d ' \r\n' < /etc/gleam/version 2>/dev/null || echo "1.2.3")
+GVER=$(tr -d ' \r\n' < /etc/motius/version 2>/dev/null || echo "1.2.3")
 
-echo "=== GleamOS ${GVER} Self-Healing System Doctor ==="
+echo "=== MotiusOS ${GVER} Self-Healing System Doctor ==="
 
 if [[ "$MODE" == "--fix" || "$MODE" == "--chromebook-audio" || "$MODE" == "--fix-drives" ]]; then
     sudo -v
@@ -16,15 +16,15 @@ fi
 # 0. Self-Heal Permissions & Clean Legacy 1.2.1/1.2.2 Focus-Stealing Clipboard Poller
 if [[ "$MODE" == "--fix" ]]; then
     sudo chmod 0750 /etc/sudoers.d 2>/dev/null || true
-    sudo chmod 0440 /etc/sudoers.d/10-gleam-pwfeedback 2>/dev/null || true
-    sudo chmod 0755 /usr/bin/gleam* /usr/bin/cf-* /usr/libexec/cutefish-compat/* 2>/dev/null || true
+    sudo chmod 0440 /etc/sudoers.d/10-motius-pwfeedback 2>/dev/null || true
+    sudo chmod 0755 /usr/bin/motius* /usr/bin/cf-* /usr/libexec/cutefish-compat/* 2>/dev/null || true
     pkill -f 'wl-paste.*--no-newline' 2>/dev/null || true
-    pkill -f 'gleam-clip-watch\.sh' 2>/dev/null || true
-    systemctl --user disable --now gleam-clipboard.service 2>/dev/null || true
+    pkill -f 'motius-clip-watch\.sh' 2>/dev/null || true
+    systemctl --user disable --now motius-clipboard.service 2>/dev/null || true
 fi
 
 # 1. Hardware Tier & GPU Detection
-TIER=$(cat /run/gleam-tier 2>/dev/null || echo "balanced")
+TIER=$(cat /run/motius-tier 2>/dev/null || echo "balanced")
 GPU_LINE=$(lspci 2>/dev/null | grep -iE 'vga|3d|display' | awk 'NR==1{print; exit}' || echo "Unknown")
 echo "[TIER]  Adaptive hardware profile: $TIER"
 echo "[GPU]   $GPU_LINE"
@@ -34,9 +34,9 @@ if printf '%s' "$GPU_LINE" | grep -qi nvidia; then
     else
         echo "  NOTE: NVIDIA GPU using open-source Nouveau driver."
         if [[ "$MODE" == "--fix" && ! -d /run/live/medium ]]; then
-            /usr/bin/gleam-gpu install || true
+            /usr/bin/motius-gpu install || true
         else
-            echo "  Tip: After installing GleamOS to disk, run 'gleam gpu install' for smart NVIDIA driver setup."
+            echo "  Tip: After installing MotiusOS to disk, run 'motius gpu install' for smart NVIDIA driver setup."
         fi
     fi
 fi
@@ -74,9 +74,9 @@ fi
 
 if grep -qi 'Subsystem Id: 0x10431f8e' /proc/asound/card*/codec* 2>/dev/null; then
     echo "[AUDIO] ASUS X515MA Realtek ALC256 codec detected"
-    if [[ "$MODE" == "--fix" && ! -f /etc/modprobe.d/90-gleam-audio-quirk.conf ]]; then
+    if [[ "$MODE" == "--fix" && ! -f /etc/modprobe.d/90-motius-audio-quirk.conf ]]; then
         printf '# Auto-detected ASUS X515MA internal mic routing fix\noptions snd-hda-intel model=alc255-acer\n' \
-            | sudo tee /etc/modprobe.d/90-gleam-audio-quirk.conf >/dev/null
+            | sudo tee /etc/modprobe.d/90-motius-audio-quirk.conf >/dev/null
         echo "  Applied ASUS X515MA internal mic quirk (reboot to activate)."
     fi
 fi
@@ -98,7 +98,7 @@ if printf '%s' "$DMI_PROD" | grep -qiE 'chromebook|google|snappy|octopus|grunt|r
         echo "  If internal Chromebook speakers still need custom AVS topology, run:"
         echo "    git clone https://github.com/weirdtreething/chromebook-linux-audio && cd chromebook-linux-audio && ./setup-audio"
     else
-        echo "  Tip: If Chromebook speakers have no sound, run: gleam doctor --chromebook-audio"
+        echo "  Tip: If Chromebook speakers have no sound, run: motius doctor --chromebook-audio"
     fi
 fi
 
@@ -124,9 +124,9 @@ fi
 
 # 6. Hotkey Daemon & Native Cutefish Clipboard
 if systemctl --user is-active --quiet cutefish-spotlight-hotkey.service 2>/dev/null; then
-    echo "[KEYS]  gleamd C hotkey daemon: ACTIVE"
+    echo "[KEYS]  motiusd C hotkey daemon: ACTIVE"
 else
-    echo "[KEYS]  gleamd C hotkey daemon: inactive"
+    echo "[KEYS]  motiusd C hotkey daemon: inactive"
     if [[ "$MODE" == "--fix" ]]; then
         systemctl --user enable --now cutefish-spotlight-hotkey.service 2>/dev/null || true
     fi

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.4 — Rock-Solid Native Wayland Android App Handler (Waydroid)
+# MotiusOS 1.2.4 — Rock-Solid Native Wayland Android App Handler (Waydroid)
 # Fixes:
 #   - Explicit Debian 13 `trixie` codename passed to repo.waydro.id
-#   - Configures binder_linux devices=binder,hwbinder,vndbinder via gleam-waydroid-ctl + modprobe.d
+#   - Configures binder_linux devices=binder,hwbinder,vndbinder via motius-waydroid-ctl + modprobe.d
 #   - Disables lxc/lxc-net/waydroid-container at boot (0 MB idle RAM)
 #   - Installs iptables so Android apps & browser have working NAT internet
 #   - Persists persist.waydroid.multi_windows=false in waydroid.cfg (fixes Issue #13)
@@ -15,7 +15,7 @@ source /usr/libexec/cutefish-compat/common.sh
 cf_init_wayland_env
 
 WAYDROID_CFG="/var/lib/waydroid/waydroid.cfg"
-WAYDROID_CTL="/usr/libexec/cutefish-compat/gleam-waydroid-ctl"
+WAYDROID_CTL="/usr/libexec/cutefish-compat/motius-waydroid-ctl"
 
 setup_android() {
     local image_type="${1:-VANILLA}"
@@ -23,7 +23,7 @@ setup_android() {
         set -euo pipefail
         IMAGE_TYPE="$1"
         WAYDROID_CFG="/var/lib/waydroid/waydroid.cfg"
-        echo "Setting up Waydroid (${IMAGE_TYPE}) for native Wayland Android apps on GleamOS..."
+        echo "Setting up Waydroid (${IMAGE_TYPE}) for native Wayland Android apps on MotiusOS..."
         echo "Idle RAM impact when unused: 0 MB (container stays disabled at boot)."
         echo "Note: Your login password will display as **** when typing."
         echo ""
@@ -66,8 +66,8 @@ setup_android() {
         echo ""
         echo "Android layer (${IMAGE_TYPE}) is ready!"
         echo "  - Double-click any .apk, .xapk, or .apkm file to install & launch."
-        echo "  - For ARM-only Android games (e.g. Subway Surfers): run  gleam enable android-arm"
-        echo "  - To exit Android and reclaim 100% RAM: run  gleam stop android"
+        echo "  - For ARM-only Android games (e.g. Subway Surfers): run  motius enable android-arm"
+        echo "  - To exit Android and reclaim 100% RAM: run  motius stop android"
     ' _ "$image_type"
 }
 
@@ -75,7 +75,7 @@ setup_arm_translation() {
     cf_run_in_terminal "Install Android ARM Translation (libndk)" bash -c '
         set -euo pipefail
         if ! command -v waydroid >/dev/null 2>&1 || [[ ! -f /var/lib/waydroid/waydroid.cfg ]]; then
-            echo "Waydroid is not set up yet. Run: gleam enable android"
+            echo "Waydroid is not set up yet. Run: motius enable android"
             exit 1
         fi
         echo "Installing ARM/ARM64 translation (libndk) for Waydroid via casualsnek/waydroid_script..."
@@ -99,7 +99,7 @@ ensure_android_ready() {
         setup_android "VANILLA"
     fi
     if ! command -v waydroid >/dev/null 2>&1 || [[ ! -f "$WAYDROID_CFG" ]]; then
-        cf_notify "Android Setup Incomplete" "Waydroid setup did not finish. Run 'gleam enable android' to retry."
+        cf_notify "Android Setup Incomplete" "Waydroid setup did not finish. Run 'motius enable android' to retry."
         exit 1
     fi
 }
@@ -119,7 +119,7 @@ start_waydroid_session() {
     fi
     if ! is_session_running; then
         if ! pgrep -u "$UID" -f 'waydroid session start' >/dev/null 2>&1; then
-            nohup waydroid session start >"${XDG_RUNTIME_DIR:-/tmp}/gleam-waydroid.log" 2>&1 </dev/null &
+            nohup waydroid session start >"${XDG_RUNTIME_DIR:-/tmp}/motius-waydroid.log" 2>&1 </dev/null &
         fi
         for _ in $(seq 1 45); do
             if is_session_running; then
@@ -129,7 +129,7 @@ start_waydroid_session() {
         done
     fi
     if ! is_session_running; then
-        cf_notify "Android Layer Error" "Waydroid session did not start. Check ${XDG_RUNTIME_DIR:-/tmp}/gleam-waydroid.log"
+        cf_notify "Android Layer Error" "Waydroid session did not start. Check ${XDG_RUNTIME_DIR:-/tmp}/motius-waydroid.log"
         exit 1
     fi
 }
@@ -160,7 +160,7 @@ finish_and_launch_new_app() {
             parsed=$(awk -F= '/^Name=/{print $2; exit}' "$dfile" 2>/dev/null || true)
             [[ -n "$parsed" ]] && app_name="$parsed"
         fi
-        cf_notify "Android App Installed" "${app_name} is ready — launching now! Use 'gleam stop android' when done to reclaim 100% RAM."
+        cf_notify "Android App Installed" "${app_name} is ready — launching now! Use 'motius stop android' when done to reclaim 100% RAM."
         nohup waydroid app launch "$new_pkg" >/dev/null 2>&1 </dev/null &
     else
         cf_notify "Android App Installed" "${label} is installed! Press the Windows key (Spotlight) or open Launchpad to launch it."
@@ -271,7 +271,7 @@ case "$LOWER" in
         if waydroid app install "$TARGET"; then
             finish_and_launch_new_app "$BEFORE_PKGS" "$(basename -- "$TARGET" .apk)"
         else
-            cf_notify "Android Install Failed" "Could not install $(basename -- "$TARGET"). For ARM-only games, run: gleam enable android-arm"
+            cf_notify "Android Install Failed" "Could not install $(basename -- "$TARGET"). For ARM-only games, run: motius enable android-arm"
             exit 1
         fi
         ;;
@@ -285,7 +285,7 @@ case "$LOWER" in
         if install_split_apks "$EXTRACT_DIR"; then
             finish_and_launch_new_app "$BEFORE_PKGS" "$(basename -- "$TARGET")"
         else
-            cf_notify "Android Install Failed" "Split APK install failed for $(basename -- "$TARGET"). For ARM-only games, run: gleam enable android-arm"
+            cf_notify "Android Install Failed" "Split APK install failed for $(basename -- "$TARGET"). For ARM-only games, run: motius enable android-arm"
             exit 1
         fi
         ;;

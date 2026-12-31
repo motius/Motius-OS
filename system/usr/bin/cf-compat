@@ -7,7 +7,7 @@ cf_init_wayland_env
 
 usage() {
     cat <<'EOF'
-# cf-compat — GleamOS Universal App & File Compatibility Layer
+# cf-compat — MotiusOS Universal App & File Compatibility Layer
 
 Usage:
   cf-compat status                          Show runtime status and active RAM usage
@@ -23,8 +23,8 @@ EOF
 
 cmd_status() {
     local gver
-    gver=$(tr -d ' \r\n' < /etc/gleam/version 2>/dev/null || echo "1.2.3")
-    echo "GleamOS ${gver} — Universal App Compatibility Status"
+    gver=$(tr -d ' \r\n' < /etc/motius/version 2>/dev/null || echo "1.2.3")
+    echo "MotiusOS ${gver} — Universal App Compatibility Status"
     echo "--------------------------------------------------"
 
     local fp_state="not installed"
@@ -94,7 +94,7 @@ cmd_run() {
     local deb_key deb_dir deb_file now_s prev_s
     deb_key=$(printf '%s' "$target" | sha256sum | awk '{print $1}')
     if [[ -n "${XDG_RUNTIME_DIR:-}" && -d "${XDG_RUNTIME_DIR}" && -w "${XDG_RUNTIME_DIR}" ]]; then
-        deb_dir="${XDG_RUNTIME_DIR}/gleam-debounce"
+        deb_dir="${XDG_RUNTIME_DIR}/motius-debounce"
     else
         deb_dir="${CF_CACHE_DIR}/debounce"
     fi
@@ -112,7 +112,7 @@ cmd_run() {
 
     case "$lower" in
         appstream:*|*.appimage|*.flatpakref|*.flatpak|*.deb|*.rpm|*.sh|*.run|*.bin|*.jar)
-            cf_notify "GleamOS" "Opening $(basename -- "${target#appstream:}")..."
+            cf_notify "MotiusOS" "Opening $(basename -- "${target#appstream:}")..."
             exec "$CF_LIBEXEC/handle-linux.sh" "$target" "$@"
             ;;
         *.exe|*.msi|*.bat|*.cmd|*.lnk)
@@ -186,7 +186,7 @@ cmd_stop() {
 
 cmd_clean() {
     rm -rf "${CF_CACHE_DIR:?}/extract" "${CF_CACHE_DIR:?}/tmp"
-    echo "Cleaned GleamOS compatibility temporary caches."
+    echo "Cleaned MotiusOS compatibility temporary caches."
 }
 
 case "${1:-}" in

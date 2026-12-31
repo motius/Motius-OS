@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.3 — Smart Idle Compatibility Reape
+# MotiusOS 1.2.3 — Smart Idle Compatibility Reape
 # Stops idle Wine servers and Waydroid sessions/containers after 5 minutes of inactivity
 # so background compatibility layers return to 0 MB RAM when unused.
 

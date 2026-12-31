@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# cf-spotlight — Native Liquid-Glass Spotlight Search for GleamOS 1.2.3
+# cf-spotlight — Native Liquid-Glass Spotlight Search for MotiusOS 1.2.3
 
 # shellcheck source=/usr/libexec/cutefish-compat/common.sh
 source /usr/libexec/cutefish-compat/common.sh

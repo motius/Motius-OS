@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# motius — Unified CLI for MotiusOS ("One desktop. Every app.")
+GVER=$(tr -d ' \r\n' < /etc/motius/version 2>/dev/null || echo "1.2.3")
+
+usage() {
+    cat <<EOF
+MotiusOS ${GVER} — Unified Command-Line Interface
+
+Usage:
+  motius status                          Show universal app runtime status & RAM usage
+  motius run <file> [args...]            Launch Linux, Windows, Android, macOS, or archive files
+  motius enable <layer>                  Setup: linux | distrobox | windows | gaming |
+                                               android | android-gapps | android-arm | macos
+  motius stop [all|windows|android|macos] Stop idle runtimes to reclaim RAM
+  motius clean                           Clear temporary caches
+  motius focus <run|freeze|unfreeze>     Freeze background apps while gaming (0% CPU/IO)
+  motius boost [on|off|toggle|run <cmd>] Auto Game Boost (Win+G: Lite mode + freeze + GameMode)
+  motius bench [--cli]                   Live RAM vs Windows 11 Flex & System Health Card (Win+B)
+  motius clip                            Open native Clipboard History (Win+V)
+  motius shot [--full]                   Smart Screenshot Overlay / Capture (Win+Shift+S)
+  motius webapps                         Turn any website into a standalone Dock app (0 MB idle)
+  motius welcome                         Open First-Boot Welcome & Starter Packs
+  motius doctor [--fix]                  Self-healing hardware, audio, Wi-Fi, GPU & ZRAM doctor
+  motius spotlight                       Open native liquid-glass Motius Search (Win / Alt+Space)
+  motius store                           Open Motius Store (Flathub & APT apps)
+  motius update [check|apply|rollback]   1-click signed OTA updates with rollback snapshots
+  motius lite [on|off|toggle|status]     Toggle Lite / Max-FPS Mode (old PCs & gaming)
+  motius glass                           Open Advanced Liquid Glass & Dock Settings
+  motius wallpaper                       Open 4K Static & Live Video Wallpaper Studio
+  motius key <show|set|reset> [Combo]    Customize global Spotlight hotkey
+  motius boot                            Open Dual-Boot Order & Windows Sandbox UI
+  motius sandbox [status|enable|disable] Toggle Windows (.exe) App Folder Sandbox
+  motius repair-windows                  Repair Windows (Wine) compatibility prefix
+  motius sync-apps                       Sync /Applications & ~/Applications into Launchpad
+  motius gpu [status|install]            Check GPU drivers & smart NVIDIA driver setup
+  motius vm-tools                        Install VirtualBox Guest Additions / VM headers
+  motius osk                             Toggle native Wayland On-Screen Touch Keyboard
+  motius bug                             1-click Bug Reporter (copies diagnostics + opens GitHub Issue)
+  motius boot-win                        One-shot reboot into Windows (returns to MotiusOS next boot)
+EOF
+}
+
+case "${1:-}" in
+    status|run|enable|stop|clean)
+        exec /usr/bin/cf-compat "$@"
+        ;;
+    focus)
+        shift; exec /usr/bin/cf-focus "$@" ;;
+    boost|game)
+        shift; exec /usr/bin/motius-boost "$@" ;;
+    bench|flex|stats)
+        shift; exec /usr/bin/motius-bench "$@" ;;
+    clip|clipboard)
+        shift; exec /usr/bin/motius-clip "$@" ;;
+    shot|screenshot)
+        shift; exec /usr/bin/motius-shot "$@" ;;
+    webapps|webapp|pwa)
+        shift; exec /usr/bin/motius-webapps "$@" ;;
+    welcome|setup)
+        shift; exec /usr/bin/motius-welcome "$@" ;;
+    doctor|fix|repair)
+        shift; exec /usr/bin/cf-doctor "$@" ;;
+    spotlight|search)
+        shift; exec /usr/bin/cf-spotlight "$@" ;;
+    store|shop|apps)
+        shift; exec /usr/bin/motius-store "$@" ;;
+    update|upgrade)
+        shift; exec /usr/bin/motius-update "$@" ;;
+    rollback)
+        exec /usr/bin/motius-update rollback ;;
+    lite|fast|performance)
+        shift; exec /usr/bin/motius-lite "$@" ;;
+    glass|appearance|blur)
+        shift; exec /usr/bin/motius-glass "$@" ;;
+    wallpaper|wp)
+        shift; exec /usr/bin/motius-wallpaper "$@" ;;
+    key|hotkey)
+        shift; exec /usr/bin/cf-spotlight-key "$@" ;;
+    boot|dualboot)
+        shift; exec /usr/bin/motius-boot "$@" ;;
+    sandbox|wine-sandbox)
+        shift; exec /usr/bin/motius-wine-sandbox "$@" ;;
+    repair-windows)
+        exec /usr/libexec/cutefish-compat/handle-windows.sh --repair ;;
+    sync-apps)
+        exec /usr/bin/motius-sync-apps ;;
+    gpu|drivers|nvidia)
+        shift; exec /usr/bin/motius-gpu "$@" ;;
+    vm-tools|vbox|virtualbox)
+        shift; exec /usr/bin/motius-vm-tools "$@" ;;
+    osk|keyboard)
+        shift; exec /usr/bin/motius-osk "$@" ;;
+    bug|report)
+        shift; exec /usr/bin/motius-bug-report "$@" ;;
+    boot-win|windows)
+        shift; exec /usr/bin/cf-boot-win "$@" ;;
+    -h|--help|"")
+        usage ;;
+    *)
+        echo "Unknown motius command: $1" >&2
+        usage
+        exit 1 ;;
+esac

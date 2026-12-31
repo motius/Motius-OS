@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-
-# gleam-boot — Launch GleamOS Boot Order & Windows Sandbox UI
-# shellcheck source=/usr/libexec/cutefish-compat/common.sh
-source /usr/libexec/cutefish-compat/common.sh
-cf_init_wayland_env
-
-exec /usr/libexec/cutefish-compat/gleam-boot-ui "$@"

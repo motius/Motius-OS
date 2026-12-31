@@ -1,5 +1,5 @@
 /*
- * cf-spotlight-ui.c — GleamOS 1.2.3 Native Liquid-Glass Spotlight Search
+ * cf-spotlight-ui.c — MotiusOS 1.2.3 Native Liquid-Glass Spotlight Search
  * Fixes in 1.2.3:
  *   - Pure-C recursive-descent math calculator (0 subprocesses, 0 injection, instant results!)
  *   - Working clipboard copy via GTK clipboard + direct wl-copy stdin pipe (zero shell!)
@@ -113,7 +113,7 @@ static void detect_appearance(void) {
 
 static char *get_recent_path(void) {
     const char *data = g_get_user_data_dir();
-    char *dir = g_build_filename(data, "gleam", NULL);
+    char *dir = g_build_filename(data, "motius", NULL);
     g_mkdir_with_parents(dir, 0755);
     char *path = g_build_filename(dir, "spotlight-recent.txt", NULL);
     g_free(dir);
@@ -542,8 +542,8 @@ static void populate_recent_and_recommended(void) {
     g_ptr_array_free(recent_ids, TRUE);
 
     static const char *rec_keys[] = {
-        "chromium", "gleam-store", "filemanager", "terminal",
-        "settings", "gleam-wallpaper", "system-monitor", "steam", NULL
+        "chromium", "motius-store", "filemanager", "terminal",
+        "settings", "motius-wallpaper", "system-monitor", "steam", NULL
     };
     for (int k = 0; rec_keys[k] != NULL && g_current->len < MAX_RESULTS; k++) {
         for (guint i = 0; i < g_all_apps->len && g_current->len < MAX_RESULTS; i++) {
@@ -759,7 +759,7 @@ int main(int argc, char **argv) {
     gtk_box_pack_start(GTK_BOX(search_row), search_icon, FALSE, FALSE, 0);
 
     g_entry = gtk_entry_new();
-    gtk_entry_set_placeholder_text(GTK_ENTRY(g_entry), "Gleam Search & Calculator...");
+    gtk_entry_set_placeholder_text(GTK_ENTRY(g_entry), "Motius Search & Calculator...");
     gtk_entry_set_has_frame(GTK_ENTRY(g_entry), FALSE);
     gtk_style_context_add_class(gtk_widget_get_style_context(g_entry), "spotlight-entry");
     gtk_box_pack_start(GTK_BOX(search_row), g_entry, TRUE, TRUE, 0);

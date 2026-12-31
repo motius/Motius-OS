@@ -1,13 +1,13 @@
 name: Bug Report
-description: Report a bug, hardware quirk, or compatibility issue in GleamOS
+description: Report a bug, hardware quirk, or compatibility issue in MotiusOS
 title: "[Bug]: "
 labels: ["bug"]
 body:
   - type: input
     id: version
     attributes:
-      label: GleamOS Version
-      description: Output of `cat /etc/gleam/version`
+      label: MotiusOS Version
+      description: Output of `cat /etc/motius/version`
       placeholder: "1.1.1"
     validations:
       required: true
@@ -15,7 +15,7 @@ body:
     id: hardware
     attributes:
       label: PC / Laptop Hardware
-      description: CPU, GPU, and RAM (or paste output of `gleam bench --cli`)
+      description: CPU, GPU, and RAM (or paste output of `motius bench --cli`)
       placeholder: "Dell Latitude E6510 / Intel Core i5 / 4 GB RAM"
     validations:
       required: true

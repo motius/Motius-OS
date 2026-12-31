@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# MotiusOS 1.2.4 — Privileged Waydroid Lifecycle Helper (invoked via pkexec / sudo)
+# Loads binder_linux with required Android IPC devices, applies NVIDIA SwiftShader patch
+# when needed, and cleanly starts/stops waydroid-container.service in one single auth prompt.
+set -euo pipefail
+
+export PATH="/usr/sbin:/sbin:/usr/bin:/bin:${PATH:-}"
+WAYDROID_CFG="/var/lib/waydroid/waydroid.cfg"
+
+if (( EUID != 0 )); then
+    echo "Must run as root." >&2
+    exit 1
+fi
+
+patch_nvidia_if_needed() {
+    if lspci 2>/dev/null | grep -iE 'vga|3d|display' | grep -qi nvidia; then
+        if [[ -f "$WAYDROID_CFG" ]] && ! grep -q 'ro.hardware.egl=swiftshader' "$WAYDROID_CFG"; then
+            sed -i '/^ro\.hardware\.gralloc=/d; /^ro\.hardware\.egl=/d' "$WAYDROID_CFG" 2>/dev/null || true
+            if grep -q '^\[properties\]' "$WAYDROID_CFG"; then
+                sed -i '/^\[properties\]/a ro.hardware.gralloc=default\nro.hardware.egl=swiftshader' "$WAYDROID_CFG"
+            else
+                printf '\n[properties]\nro.hardware.gralloc=default\nro.hardware.egl=swiftshader\n' >> "$WAYDROID_CFG"
+            fi
+            waydroid upgrade -o >/dev/null 2>&1 || true
+        fi
+    fi
+}
+
+case "${1:-start}" in
+    start)
+        modprobe binder_linux devices="binder,hwbinder,vndbinder" 2>/dev/null || modprobe binder_linux 2>/dev/null || true
+        patch_nvidia_if_needed
+        systemctl start waydroid-container.service
+        ;;
+    stop)
+        systemctl stop waydroid-container.service 2>/dev/null || true
+        ;;
+    *)
+        echo "Usage: $0 [start|stop]" >&2
+        exit 1
+        ;;
+esac

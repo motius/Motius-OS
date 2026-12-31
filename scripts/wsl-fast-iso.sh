@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GleamOS 1.2.3 Fast Verified ISO Builder (~45-90s)
+# MotiusOS 1.2.3 Fast Verified ISO Builder (~45-90s)
 # - Syncs includes.chroot with clean LF endings & strict permissions (0440 sudoers, 0755 bins)
 # - Strips obsolete files, /etc/debian_chroot (fixes "(live)" prompt on disk installs), winbind.service
 # - Unhides BIOS ISOLINUX 4s boot menu (fixes Safe Graphics visibility on Legacy BIOS)
@@ -17,7 +17,7 @@ BINARY_DIR="$WORK_ISO/binary"
 ISOHDPFX="$CHROOT_DIR/work/isohdpfx.bin"
 OUT_DIR="/mnt/d/cutefish-flow/out"
 
-ISO_NAME="${1:-gleam-os-1.2.3-amd64}"
+ISO_NAME="${1:-motius-os-1.2.3-amd64}"
 shift || true
 RUN_APT=0
 RUN_INITRAMFS=0
@@ -52,7 +52,7 @@ for dir in \
     "$WORK_ISO/config/includes.chroot/usr/share/mime"; do
     [[ -d "$dir" ]] && find "$dir" -type f -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 done
-find "$WORK_ISO/config/includes.chroot/usr/libexec/cutefish-compat" -type f \( -name '*.sh' -o -name 'gleam-waydroid-ctl' \) -exec sed -i 's/\r$//' {} + 2>/dev/null || true
+find "$WORK_ISO/config/includes.chroot/usr/libexec/cutefish-compat" -type f \( -name '*.sh' -o -name 'motius-waydroid-ctl' \) -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 
 find "$WORK_ISO/config" -type d -exec chmod 0755 {} +
 find "$WORK_ISO/config" -type f -exec chmod 0644 {} +
@@ -62,7 +62,7 @@ if [[ -d "$WORK_ISO/config/includes.chroot/etc/sudoers.d" ]]; then
 fi
 find "$WORK_ISO/config/hooks" -type f -exec chmod 0755 {} +
 chmod 0755 "$WORK_ISO/config/includes.chroot/usr/bin/"cf-* \
-    "$WORK_ISO/config/includes.chroot/usr/bin/"gleam* \
+    "$WORK_ISO/config/includes.chroot/usr/bin/"motius* \
     "$WORK_ISO/config/includes.chroot/usr/lib/systemd/system-sleep/"*.sh \
     "$WORK_ISO/config/includes.chroot/etc/initramfs-tools/hooks/"* \
     "$WORK_ISO/config/includes.chroot/usr/lib/live/config/"* 2>/dev/null || true
@@ -76,34 +76,34 @@ done
 
 # Remove obsolete / wrong-stack / duplicate files from live chroot before syncing
 rm -rf \
-    "$LIVE_CHROOT/etc/initramfs-tools/hooks/99-gleam-slim-initrd" \
+    "$LIVE_CHROOT/etc/initramfs-tools/hooks/99-motius-slim-initrd" \
     "$LIVE_CHROOT/etc/debian_chroot" \
     "$LIVE_CHROOT/etc/udev/rules.d/90-cutefish-spotlight-input.rules" \
-    "$LIVE_CHROOT/etc/sddm.conf.d/10-gleam-numlock.conf" \
+    "$LIVE_CHROOT/etc/sddm.conf.d/10-motius-numlock.conf" \
     "$LIVE_CHROOT/etc/skel/.config/kcminputrc" \
-    "$LIVE_CHROOT/etc/xdg/autostart/gleamd.desktop" \
-    "$LIVE_CHROOT/etc/xdg/autostart/gleam-clip-watch.desktop" \
-    "$LIVE_CHROOT/usr/lib/systemd/user/gleam-clipboard.service" \
-    "$LIVE_CHROOT/etc/systemd/user/default.target.wants/gleam-clipboard.service" \
-    "$LIVE_CHROOT/usr/libexec/cutefish-compat/gleam-clip-watch.sh" \
-    "$LIVE_CHROOT/usr/libexec/cutefish-compat/gleam-clip-save.sh" \
-    "$LIVE_CHROOT/usr/libexec/cutefish-compat/gleam-clip-ui" \
+    "$LIVE_CHROOT/etc/xdg/autostart/motiusd.desktop" \
+    "$LIVE_CHROOT/etc/xdg/autostart/motius-clip-watch.desktop" \
+    "$LIVE_CHROOT/usr/lib/systemd/user/motius-clipboard.service" \
+    "$LIVE_CHROOT/etc/systemd/user/default.target.wants/motius-clipboard.service" \
+    "$LIVE_CHROOT/usr/libexec/cutefish-compat/motius-clip-watch.sh" \
+    "$LIVE_CHROOT/usr/libexec/cutefish-compat/motius-clip-save.sh" \
+    "$LIVE_CHROOT/usr/libexec/cutefish-compat/motius-clip-ui" \
     "$LIVE_CHROOT/usr/libexec/cutefish-compat/spotlight-hotkey-daemon.py" \
     "$LIVE_CHROOT/usr/libexec/cutefish-compat/__pycache__" \
-    "$LIVE_CHROOT/usr/share/applications/gleam-clip.desktop"
+    "$LIVE_CHROOT/usr/share/applications/motius-clip.desktop"
 
 rsync -a --no-owner --no-group "$WORK_ISO/config/includes.chroot/" "$LIVE_CHROOT/"
 
 chmod 0755 "$LIVE_CHROOT/etc" "$LIVE_CHROOT/usr" "$LIVE_CHROOT/usr/bin" "$LIVE_CHROOT/usr/lib" \
     "$LIVE_CHROOT/usr/share" "$LIVE_CHROOT/usr/share/icons" "$LIVE_CHROOT/usr/share/icons/default" \
-    "$LIVE_CHROOT/usr/share/gleam" "$LIVE_CHROOT/usr/share/gleam/thumbs" \
+    "$LIVE_CHROOT/usr/share/motius" "$LIVE_CHROOT/usr/share/motius/thumbs" \
     "$LIVE_CHROOT/usr/share/backgrounds/cutefishos" \
-    "$LIVE_CHROOT/etc/initramfs-tools/hooks/zz-gleam-slim-initrd" \
-    "$LIVE_CHROOT/usr/lib/systemd/system-sleep/99-gleam-sleep.sh" \
+    "$LIVE_CHROOT/etc/initramfs-tools/hooks/zz-motius-slim-initrd" \
+    "$LIVE_CHROOT/usr/lib/systemd/system-sleep/99-motius-sleep.sh" \
     "$LIVE_CHROOT/usr/lib/live/config/0086-cutefish-dm" 2>/dev/null || true
 chmod 0750 "$LIVE_CHROOT/etc/sudoers.d" 2>/dev/null || true
-chmod 0440 "$LIVE_CHROOT/etc/sudoers.d/10-gleam-pwfeedback" 2>/dev/null || true
-chmod 0755 "$LIVE_CHROOT/usr/bin/"cf-* "$LIVE_CHROOT/usr/bin/"gleam* 2>/dev/null || true
+chmod 0440 "$LIVE_CHROOT/etc/sudoers.d/10-motius-pwfeedback" 2>/dev/null || true
+chmod 0755 "$LIVE_CHROOT/usr/bin/"cf-* "$LIVE_CHROOT/usr/bin/"motius* 2>/dev/null || true
 for f in "$LIVE_CHROOT/usr/libexec/cutefish-compat/"*; do
     [[ -f "$f" ]] || continue
     case "$(basename "$f")" in
@@ -123,7 +123,7 @@ trap cleanup EXIT
 
 echo "=== [2/5] Updating packages, caches & hooks inside live chroot ==="
 if [[ "$RUN_APT" == "1" ]]; then
-    RESOLV_BAK=$(mktemp /tmp/gleam-resolv.XXXXXX)
+    RESOLV_BAK=$(mktemp /tmp/motius-resolv.XXXXXX)
     if [[ -L "$LIVE_CHROOT/etc/resolv.conf" ]]; then
         readlink "$LIVE_CHROOT/etc/resolv.conf" > "$RESOLV_BAK.link"
     elif [[ -f "$LIVE_CHROOT/etc/resolv.conf" ]]; then
@@ -154,17 +154,17 @@ if [[ "$RUN_APT" == "1" ]]; then
             gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-plugins-ugly gstreamer1.0-libav \
             ffmpeg libspa-0.2-bluetooth fonts-liberation fonts-crosextra-carlito papirus-icon-theme \
             7zip unzip unrar-free zstd xz-utils bzip2 rpm2cpio cpio libarchive-tools squashfs-tools
-        # Populate offline Secure Boot .deb packages into /tmp/gleam-sb-pool for the ISO pool
-        rm -rf /tmp/gleam-sb-pool && mkdir -p /tmp/gleam-sb-pool
-        (cd /tmp/gleam-sb-pool && apt-get download shim-signed shim-signed-common shim-helpers-amd64-signed grub-efi-amd64-signed mokutil >/dev/null 2>&1 || true)
+        # Populate offline Secure Boot .deb packages into /tmp/motius-sb-pool for the ISO pool
+        rm -rf /tmp/motius-sb-pool && mkdir -p /tmp/motius-sb-pool
+        (cd /tmp/motius-sb-pool && apt-get download shim-signed shim-signed-common shim-helpers-amd64-signed grub-efi-amd64-signed mokutil >/dev/null 2>&1 || true)
         apt-get clean
         rm -rf /var/lib/apt/lists/*
     '
     # Copy downloaded Secure Boot .debs into offline ISO /pool/ and regenerate Packages + Release
-    if [[ -d "$LIVE_CHROOT/tmp/gleam-sb-pool" ]] && ls "$LIVE_CHROOT/tmp/gleam-sb-pool"/*.deb >/dev/null 2>&1; then
+    if [[ -d "$LIVE_CHROOT/tmp/motius-sb-pool" ]] && ls "$LIVE_CHROOT/tmp/motius-sb-pool"/*.deb >/dev/null 2>&1; then
         mkdir -p "$BINARY_DIR/pool/main/s/shim-signed"
-        cp -f "$LIVE_CHROOT/tmp/gleam-sb-pool"/*.deb "$BINARY_DIR/pool/main/s/shim-signed/"
-        rm -rf "$LIVE_CHROOT/tmp/gleam-sb-pool"
+        cp -f "$LIVE_CHROOT/tmp/motius-sb-pool"/*.deb "$BINARY_DIR/pool/main/s/shim-signed/"
+        rm -rf "$LIVE_CHROOT/tmp/motius-sb-pool"
         if command -v apt-ftparchive >/dev/null 2>&1; then
             (
                 cd "$BINARY_DIR"
@@ -193,7 +193,7 @@ if [[ "$RUN_APT" == "1" ]]; then
     rm -f "$RESOLV_BAK" "$RESOLV_BAK.link"
 fi
 
-GVER=$(tr -d ' \r\n' < "$LIVE_CHROOT/etc/gleam/version" 2>/dev/null || echo "1.2.3")
+GVER=$(tr -d ' \r\n' < "$LIVE_CHROOT/etc/motius/version" 2>/dev/null || echo "1.2.3")
 chroot "$LIVE_CHROOT" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin GVER="$GVER" bash -euo pipefail -c '
     # Acyclic icon inheritance: Cutefish -> hicolor,Papirus,Adwaita (NEVER Papirus -> Cutefish!)
     if [ -f /usr/share/icons/Cutefish/index.theme ]; then
@@ -203,22 +203,22 @@ chroot "$LIVE_CHROOT" /usr/bin/env -i PATH=/usr/sbin:/usr/bin:/sbin:/bin GVER="$
         sed -i "s/^Inherits=.*/Inherits=hicolor,Adwaita/" /usr/share/icons/Papirus/index.theme
     fi
     if [ -f /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth ]; then
-        sed -i "s/^title=.*/title=GleamOS/" /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth
-        sed -i "s/^Description=.*/Description=GleamOS/" /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth
+        sed -i "s/^title=.*/title=MotiusOS/" /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth
+        sed -i "s/^Description=.*/Description=MotiusOS/" /usr/share/plymouth/themes/cutefish-text/cutefish-text.plymouth
     fi
     if [ -f /usr/share/plymouth/themes/cutefish-logo/logo.png ] && [ -d /usr/share/grub/themes/cutefish ]; then
         cp -f /usr/share/plymouth/themes/cutefish-logo/logo.png /usr/share/grub/themes/cutefish/logo.png
     fi
     cat > /usr/lib/os-release <<EOF
-PRETTY_NAME="GleamOS ${GVER}"
-NAME="GleamOS"
+PRETTY_NAME="MotiusOS ${GVER}"
+NAME="MotiusOS"
 VERSION_ID="${GVER}"
 VERSION="${GVER}"
 VERSION_CODENAME=trixie
-ID=gleam
+ID=motius
 ID_LIKE=debian
 ANSI_COLOR="1;36"
-HOME_URL="https://github.com/Spidermonkey1234/gleam-os"
+HOME_URL="https://github.com/motius/Motius-OS"
 EOF
     ln -sf ../usr/lib/os-release /etc/os-release
 
@@ -239,9 +239,9 @@ EOF
     systemctl disable winbind.service 2>/dev/null || true
     rm -f /etc/systemd/system/multi-user.target.wants/winbind.service
     # Ensure core services & timers are enabled cleanly
-    systemctl enable earlyoom.service gleam-hw-tune.service 2>/dev/null || true
-    systemctl --global enable cutefish-spotlight-hotkey.service cutefish-compat-reaper.timer gleam-update-notify.timer gleam-apps-sync.path 2>/dev/null || true
-    systemctl --global disable gleam-clipboard.service 2>/dev/null || true
+    systemctl enable earlyoom.service motius-hw-tune.service 2>/dev/null || true
+    systemctl --global enable cutefish-spotlight-hotkey.service cutefish-compat-reaper.timer motius-update-notify.timer motius-apps-sync.path 2>/dev/null || true
+    systemctl --global disable motius-clipboard.service 2>/dev/null || true
 
     # Ensure critical early-boot storage & ZRAM modules are in initramfs
     for mod in zram vmd md_mod raid0 raid1 raid456 dm_raid; do
@@ -249,7 +249,7 @@ EOF
     done
 
     chmod 0750 /etc/sudoers.d 2>/dev/null || true
-    chmod 0440 /etc/sudoers.d/10-gleam-pwfeedback 2>/dev/null || true
+    chmod 0440 /etc/sudoers.d/10-motius-pwfeedback 2>/dev/null || true
     visudo -c -q
 
     # Trim unused Papirus variants (keep full Papirus intact)
@@ -274,9 +274,9 @@ if [[ -f "$LIVE_CHROOT/usr/lib/shim/shimx64.efi.signed" ]] && [[ -f "$LIVE_CHROO
     cp -f "$LIVE_CHROOT/usr/lib/grub/x86_64-efi-signed/grubx64.efi.signed" "$BINARY_DIR/EFI/boot/grubx64.efi"
     [[ -f "$LIVE_CHROOT/usr/lib/shim/mmx64.efi.signed" ]] && cp -f "$LIVE_CHROOT/usr/lib/shim/mmx64.efi.signed" "$BINARY_DIR/EFI/boot/mmx64.efi"
     if command -v mkfs.vfat >/dev/null 2>&1 && command -v mcopy >/dev/null 2>&1; then
-        EFI_TMP=$(mktemp /tmp/gleam-efi.XXXXXX.img)
+        EFI_TMP=$(mktemp /tmp/motius-efi.XXXXXX.img)
         dd if=/dev/zero of="$EFI_TMP" bs=1M count=8 status=none
-        mkfs.vfat -n "GLEAMEFI" "$EFI_TMP" >/dev/null
+        mkfs.vfat -n "MOTIUSEFI" "$EFI_TMP" >/dev/null
         mmd -i "$EFI_TMP" ::/EFI ::/EFI/boot
         mcopy -i "$EFI_TMP" "$BINARY_DIR/EFI/boot/bootx64.efi" ::/EFI/boot/bootx64.efi
         mcopy -i "$EFI_TMP" "$BINARY_DIR/EFI/boot/grubx64.efi" ::/EFI/boot/grubx64.efi
@@ -290,16 +290,16 @@ fi
 cat > "$BINARY_DIR/boot/grub/grub.cfg" <<EOF
 source /boot/grub/config.cfg
 
-menuentry "Start GleamOS ${GVER} (64-bit Intel & AMD)" --hotkey=g {
-	linux	/live/vmlinuz boot=live components quiet loglevel=3 splash plymouth.force-scale=1 username=gleam hostname=gleam findiso=\${iso_path}
+menuentry "Start MotiusOS ${GVER} (64-bit Intel & AMD)" --hotkey=g {
+	linux	/live/vmlinuz boot=live components quiet loglevel=3 splash plymouth.force-scale=1 username=motius hostname=motius findiso=\${iso_path}
 	initrd	/live/initrd.img
 }
-menuentry "GleamOS ${GVER} — Safe Graphics Mode (Old PCs & Legacy NVIDIA)" --hotkey=s {
-	linux	/live/vmlinuz boot=live components nomodeset intel_idle.max_cstate=1 nosplash username=gleam hostname=gleam findiso=\${iso_path}
+menuentry "MotiusOS ${GVER} — Safe Graphics Mode (Old PCs & Legacy NVIDIA)" --hotkey=s {
+	linux	/live/vmlinuz boot=live components nomodeset intel_idle.max_cstate=1 nosplash username=motius hostname=motius findiso=\${iso_path}
 	initrd	/live/initrd.img
 }
-menuentry "GleamOS ${GVER} — Fail-Safe Mode (Max Hardware Compatibility)" --hotkey=f {
-	linux	/live/vmlinuz boot=live components nomodeset noapic noapm nodma nomce nosplash username=gleam hostname=gleam findiso=\${iso_path}
+menuentry "MotiusOS ${GVER} — Fail-Safe Mode (Max Hardware Compatibility)" --hotkey=f {
+	linux	/live/vmlinuz boot=live components nomodeset noapic noapm nodma nomce nosplash username=motius hostname=motius findiso=\${iso_path}
 	initrd	/live/initrd.img
 }
 
@@ -311,7 +311,7 @@ submenu 'Utilities...' --hotkey=u {
 		}
 	fi
 	menuentry "Verify integrity of the boot medium" --hotkey=v {
-		linux	/live/vmlinuz boot=live components loglevel=3 username=gleam hostname=gleam findiso=\${iso_path} verify-checksums
+		linux	/live/vmlinuz boot=live components loglevel=3 username=motius hostname=motius findiso=\${iso_path} verify-checksums
 		initrd	/live/initrd.img
 	}
 }
@@ -332,23 +332,23 @@ EOF
 
 cat > "$BINARY_DIR/isolinux/live.cfg" <<EOF
 label live-amd64
-	menu label ^Start GleamOS ${GVER} (64-bit Intel & AMD)
+	menu label ^Start MotiusOS ${GVER} (64-bit Intel & AMD)
 	menu default
 	linux /live/vmlinuz
 	initrd /live/initrd.img
-	append boot=live components quiet loglevel=3 splash plymouth.force-scale=1 username=gleam hostname=gleam
+	append boot=live components quiet loglevel=3 splash plymouth.force-scale=1 username=motius hostname=motius
 
 label live-amd64-safe
-	menu label GleamOS ${GVER} — ^Safe Graphics (Old PCs & Legacy NVIDIA)
+	menu label MotiusOS ${GVER} — ^Safe Graphics (Old PCs & Legacy NVIDIA)
 	linux /live/vmlinuz
 	initrd /live/initrd.img
-	append boot=live components nomodeset intel_idle.max_cstate=1 nosplash username=gleam hostname=gleam
+	append boot=live components nomodeset intel_idle.max_cstate=1 nosplash username=motius hostname=motius
 
 label live-amd64-failsafe
-	menu label GleamOS ${GVER} — ^Fail-Safe Mode (Max Compatibility)
+	menu label MotiusOS ${GVER} — ^Fail-Safe Mode (Max Compatibility)
 	linux /live/vmlinuz
 	initrd /live/initrd.img
-	append boot=live components nomodeset noapic noapm nodma nomce nosplash username=gleam hostname=gleam
+	append boot=live components nomodeset noapic noapm nodma nomce nosplash username=motius hostname=motius
 EOF
 
 if [[ "$RUN_INITRAMFS" == "1" ]]; then
@@ -390,12 +390,12 @@ mksquashfs "$LIVE_CHROOT" "$BINARY_DIR/live/filesystem.squashfs" \
 echo "=== [5/5] Packing hybrid BIOS+UEFI ISO with xorriso (~12s) ==="
 mkdir -p "$OUT_DIR"
 rm -f "$WORK_ISO/$ISO_NAME.iso" "$OUT_DIR/$ISO_NAME.iso"
-VOL_ID=$(printf 'GLEAMOS_%s' "$GVER" | tr '.-' '_' | tr '[:lower:]' '[:upper:]')
+VOL_ID=$(printf 'MOTIUSOS_%s' "$GVER" | tr '.-' '_' | tr '[:lower:]' '[:upper:]')
 xorriso -as mkisofs \
     -r -J -joliet-long -l \
     -V "$VOL_ID" \
-    -A "GleamOS ${GVER}" \
-    -p "GleamOS" \
+    -A "MotiusOS ${GVER}" \
+    -p "MotiusOS" \
     -isohybrid-mbr "$ISOHDPFX" \
     -partition_cyl_align off \
     -partition_offset 16 \

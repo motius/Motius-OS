@@ -2,20 +2,22 @@
 
 <br />
 
-<img src="assets/gleam-logo.png" alt="GleamOS Logo" width="112" />
+<img src="assets/motius-logo-animated.svg" alt="MotiusOS Logo" width="112" />
 
-# GleamOS
+# MotiusOS
 
 ### *One desktop. Every app. Any PC.*
+
+**Created & maintained by Ignatius — Lead Developer at [motius.dev](https://motius.dev)**
 
 A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie)** and **native Wayland** — engineered to revive 2 GB laptops from 2008 and fly on modern gaming rigs with **0 MB idle compatibility overhead**.
 
 <br />
 
-[![Official Site](https://img.shields.io/badge/Gleam%20Studios-Official%20Website-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://spidermonkey1234.github.io/gleam-os/)
-[![Support GleamOS](https://img.shields.io/badge/Donate-Keep%20GleamOS%20$0-10B981?style=for-the-badge&logo=stripe&logoColor=white)](https://donate.stripe.com/14A9ATegSamMfmbgxibsc05)
-[![Total Downloads](https://img.shields.io/github/downloads/Spidermonkey1234/gleam-os/total?style=for-the-badge&color=0EA5E9&label=Downloads)](https://spidermonkey1234.github.io/gleam-os/#download)
-[![Latest Release](https://img.shields.io/github/v/release/Spidermonkey1234/gleam-os?style=for-the-badge&logo=github&color=2B8ADA&label=Latest%20Release)](https://github.com/Spidermonkey1234/gleam-os/releases/latest)
+[![Official Site](https://img.shields.io/badge/Motius%20Studios-Official%20Website-38BDF8?style=for-the-badge&logo=googlechrome&logoColor=white)](https://motius.github.io/Motius-OS/)
+[![Buy Me a Soda](https://img.shields.io/badge/Buy%20Me%20a%20Soda-Keep%20MotiusOS%20$0-10B981?style=for-the-badge&logo=heart&logoColor=white)](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13)
+[![Total Downloads](https://img.shields.io/github/downloads/motius/Motius-OS/total?style=for-the-badge&color=0EA5E9&label=Downloads)](https://motius.github.io/Motius-OS/#download)
+[![Latest Release](https://img.shields.io/github/v/release/motius/Motius-OS?style=for-the-badge&logo=github&color=2B8ADA&label=Latest%20Release)](https://github.com/motius/Motius-OS/releases/latest)
 [![Join Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/AKMgthDxMZ)
 [![Watch Trailer](https://img.shields.io/badge/YouTube-Official%20Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/p-rgWZuPN74)
 [![Watch Short](https://img.shields.io/badge/Shorts-32s%20Overview-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/shorts/bEM32MefyRo)
@@ -25,7 +27,7 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
-[**Interactive Site & Download (`v1.3.0`)**](https://spidermonkey1234.github.io/gleam-os/) &nbsp;&bull;&nbsp; [**Donate to GleamOS (1-Click)**](https://spidermonkey1234.github.io/gleam-os/#donate) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/Spidermonkey1234/gleam-os/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
+[**Interactive Site & Download (`v1.3.0`)**](https://motius.github.io/Motius-OS/) &nbsp;&bull;&nbsp; [**Buy Me a Soda**](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/motius/Motius-OS/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
 
 <br />
 
@@ -35,24 +37,9 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 <table>
   <tr>
     <td align="center">
-      <strong>Support Gleam Studios &mdash; Keep GleamOS $0 Forever</strong><br />
-      <a href="https://spidermonkey1234.github.io/gleam-os/#donate"><img src="https://img.shields.io/badge/Donate%20to%20GleamOS-1--Click%20Stripe%20Checkout-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate to GleamOS" /></a><br /><br />
-      <sub>GleamOS is 100% free &amp; open source with zero ads or paywalls. If it revived your old PC, you can optionally chip in via <b>Stripe (Apple Pay / Google Pay / Card)</b> to fund old test laptops &amp; faster updates:</sub>
-      <br /><br />
-      <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Donate-$5%20Coffee-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
-      &nbsp;
-      <a href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07"><img src="https://img.shields.io/badge/Donate-$10%20Supporter-38BDF8?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $10" /></a>
-      &nbsp;
-      <a href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08"><img src="https://img.shields.io/badge/Donate-$25%20Hardware%20Hero-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $25" /></a>
-      &nbsp;
-      <a href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05"><img src="https://img.shields.io/badge/Donate-Custom%20Amount-F59E0B?style=for-the-badge&logo=stripe&logoColor=white" alt="Custom Donation" /></a>
-      <br />
-      <br />
-      <a href="https://buy.stripe.com/00w5kD0q252sei74OAbsc09"><img src="https://img.shields.io/badge/Gleam%2B%20Basic-$4.99%2Fmo%20(4K%20Drops%20%2B%20Betas)-0284C7?style=for-the-badge&logo=stripe&logoColor=white" alt="Join Gleam+ Basic" /></a>
-      &nbsp;
-      <a href="https://buy.stripe.com/dRm6oHgp0amM8XNftebsc0d"><img src="https://img.shields.io/badge/Gleam%20VIP-$12.99%2Fmo%20(Priority%20Help%20%2B%20Credits)-059669?style=for-the-badge&logo=stripe&logoColor=white" alt="Join Gleam VIP" /></a>
-      <br />
-      <sub><em>Monthly plans (cancel anytime) &amp; 1-click donations on <a href="https://spidermonkey1234.github.io/gleam-os/#memberships">Gleam Studios Memberships</a> &bull; <a href="https://billing.stripe.com/p/login/cNicN5c8KeD2gqfa8Ubsc00">Manage Subscription</a></em></sub>
+      <strong>Support MotiusOS &mdash; Keep It $0 Forever</strong><br />
+      <a href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Soda-Tip%20Any%20Amount-10B981?style=for-the-badge&logo=heart&logoColor=white" alt="Buy Me a Soda" /></a><br /><br />
+      <sub>MotiusOS is 100% free &amp; open source with zero ads, paywalls or subscriptions. If it revived your old PC, you can optionally <b>buy Ignatius a soda</b> to fund old test laptops &amp; faster updates &mdash; no account needed.</sub>
     </td>
   </tr>
 </table>
@@ -60,10 +47,10 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 <br />
 
 <a href="https://youtu.be/p-rgWZuPN74">
-  <img src="assets/hero-banner.jpg" alt="GleamOS 1.3.0 Liquid Glass Desktop — Click to Watch Official Launch Trailer" width="100%" />
+  <img src="assets/hero-banner.jpg" alt="MotiusOS 1.3.0 Liquid Glass Desktop — Click to Watch Official Launch Trailer" width="100%" />
 </a>
 
-<sub><em>Click above to watch the official 66-second Launch Trailer on <a href="https://www.youtube.com/@GleamOS">@GleamOS</a> &bull; Try live from USB without installing!</em></sub>
+<sub><em>Click above to watch the official 66-second Launch Trailer on <a href="https://www.youtube.com/@MotiusOS">@MotiusOS</a> &bull; Try live from USB without installing!</em></sub>
 
 </div>
 
@@ -71,11 +58,11 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 ---
 
-## Why GleamOS?
+## Why MotiusOS?
 
 Microsoft told millions of perfectly working PCs they were "too old" for Windows 11. Other modern desktops either eat 4+ GB of RAM at idle, hide behind paywalls, or break the moment you double-click a Windows `.exe` or Android `.apk`.
 
-**GleamOS 1.3.0** solves all of it — **100% free & open source forever**:
+**MotiusOS 1.3.0** solves all of it — **100% free & open source forever**:
 
 <table>
   <tr>
@@ -91,11 +78,11 @@ Microsoft told millions of perfectly working PCs they were "too old" for Windows
   <tr>
     <td width="50%" valign="top">
       <h3>19 KB Pure-C Speed Engine</h3>
-      <p>Zero Python background daemons. Zero Electron bloat. Native C global hotkeys (<code>gleamd</code>), Linux 6.12 MGLRU, <code>zstd</code> ZRAM up to 125% RAM, and socket-activated Wi-Fi printing (<code>0 MB</code> idle).</p>
+      <p>Zero Python background daemons. Zero Electron bloat. Native C global hotkeys (<code>motiusd</code>), Linux 6.12 MGLRU, <code>zstd</code> ZRAM up to 125% RAM, and socket-activated Wi-Fi printing (<code>0 MB</code> idle).</p>
     </td>
     <td width="50%" valign="top">
       <h3>1-Click OTA Updates + Rollback</h3>
-      <p>Update GleamOS straight from GitHub Releases inside <strong>Gleam Updater</strong> with SHA-256 + Ed25519 signature verification and automatic pre-update snapshots so you can roll back in one click anytime.</p>
+      <p>Update MotiusOS straight from GitHub Releases inside <strong>Motius Updater</strong> with SHA-256 + Ed25519 signature verification and automatic pre-update snapshots so you can roll back in one click anytime.</p>
     </td>
   </tr>
 </table>
@@ -106,25 +93,25 @@ Microsoft told millions of perfectly working PCs they were "too old" for Windows
 
 ## 31 Curated 4K & Live Video Wallpapers
 
-GleamOS ships **29 razor-sharp 4K static wallpapers** plus **2 seamless hardware-accelerated 4K live video loops** and custom `.mp4`/`.webm`/`.mkv` video uploads inside **Gleam Wallpaper Studio** — and all 31 appear natively inside Cutefish Settings.
+MotiusOS ships **29 razor-sharp 4K static wallpapers** plus **2 seamless hardware-accelerated 4K live video loops** and custom `.mp4`/`.webm`/`.mkv` video uploads inside **Motius Wallpaper Studio** — and all 31 appear natively inside Cutefish Settings.
 
 <p align="center">
-  <img src="assets/gallery-wallpapers.jpg" alt="GleamOS 31 Curated 4K Wallpapers Gallery" width="100%" />
+  <img src="assets/gallery-wallpapers.jpg" alt="MotiusOS 31 Curated 4K Wallpapers Gallery" width="100%" />
 </p>
 
 | Signature Light Mode (Frosted Pearl) | Signature Dark Mode (Deep Obsidian) |
 | :---: | :---: |
-| <img src="assets/gleam-light-preview.jpg" alt="GleamOS Light Mode 4K" /> | <img src="assets/gleam-dark-preview.jpg" alt="GleamOS Dark Mode 4K" /> |
+| <img src="assets/motius-light-preview.jpg" alt="MotiusOS Light Mode 4K" /> | <img src="assets/motius-dark-preview.jpg" alt="MotiusOS Dark Mode 4K" /> |
 
 <details>
 <summary><strong>View full list of all 31 built-in 4K wallpapers</strong></summary>
 <br />
 
-- **Live 4K Video Loops:** `Gleam Light (4K Live)`, `Gleam Dark (4K Live)` + unlimited custom `.mp4`/`.webm`/`.mkv`/`.mov` uploads
+- **Live 4K Video Loops:** `Motius Light (4K Live)`, `Motius Dark (4K Live)` + unlimited custom `.mp4`/`.webm`/`.mkv`/`.mov` uploads
 - **Aurora & Night:** `Emerald Aurora Fjord`, `Aurora Lofoten Village`, `Twilight Alpine Peaks`, `Deep Nebula`, `Aurora Glass Mesh`
 - **Alpine & Mountains:** `Patagonia Mirror`, `Alpine Valley`, `Dolomite Glacial Lake`, `Autumn Dolomites`, `Mount Fuji Dawn`, `Yosemite Valley`, `Matterhorn Reflection`, `Lake Louise`, `Mount Shasta`
 - **Coasts, Forests & Deserts:** `Misty Coastal Cove`, `Golden Pacific Coast`, `Mojave Dunes`, `Sunlit Pine Forest`, `Kyoto Bamboo`, `Golden Mist Sunrise`, `Sunset Clouds`, `Canyon Sunrise`
-- **Liquid Glass & Minimal Silk:** `Gleam Light`, `Gleam Dark`, `Sapphire Glass`, `Arctic Glass`, `Obsidian Waves`, `Pearl Pastel Silk`, `Peach Copper Silk`
+- **Liquid Glass & Minimal Silk:** `Motius Light`, `Motius Dark`, `Sapphire Glass`, `Arctic Glass`, `Obsidian Waves`, `Pearl Pastel Silk`, `Peach Copper Silk`
 
 </details>
 
@@ -134,18 +121,18 @@ GleamOS ships **29 razor-sharp 4K static wallpapers** plus **2 seamless hardware
 
 ## Native C Utility Suite
 
-Every custom GleamOS app is compiled to a tiny **19–43 KB native C / GTK3 Wayland binary**, syncs automatically to Cutefish Light & Dark Mode, and leaves **0 MB** running when closed.
+Every custom MotiusOS app is compiled to a tiny **19–43 KB native C / GTK3 Wayland binary**, syncs automatically to Cutefish Light & Dark Mode, and leaves **0 MB** running when closed.
 
 <p align="center">
-  <img src="assets/apps-showcase.png" alt="GleamOS Native C Utility Apps Suite" width="100%" />
+  <img src="assets/apps-showcase.png" alt="MotiusOS Native C Utility Apps Suite" width="100%" />
 </p>
 
-- **Gleam Store** — Browse and 1-click install 2,800+ live Flathub & Debian apps (Discord, Spotify, Steam, OBS, VLC, Roblox/Sober, and more) at 0 MB idle.
-- **Gleam Updater** — One-click serverless OTA updates straight from GitHub Releases, offline `.gleamupdate` support, automatic pre-update rollback snapshots, and a quiet daily update check.
-- **Gleam Wallpaper Studio** — Switch across all 31 built-in 4K wallpapers, toggle Auto Light/Dark sync, or upload your own looping video wallpapers.
-- **Gleam Web Apps** — Turn ChatGPT, YouTube, Spotify, Netflix, Discord, Google Docs, WhatsApp, Xbox Cloud, or any website into a standalone Dock & Spotlight app with zero Electron RAM overhead.
+- **Motius Store** — Browse and 1-click install 2,800+ live Flathub & Debian apps (Discord, Spotify, Steam, OBS, VLC, Roblox/Sober, and more) at 0 MB idle.
+- **Motius Updater** — One-click serverless OTA updates straight from GitHub Releases, offline `.motiusupdate` support, automatic pre-update rollback snapshots, and a quiet daily update check.
+- **Motius Wallpaper Studio** — Switch across all 31 built-in 4K wallpapers, toggle Auto Light/Dark sync, or upload your own looping video wallpapers.
+- **Motius Web Apps** — Turn ChatGPT, YouTube, Spotify, Netflix, Discord, Google Docs, WhatsApp, Xbox Cloud, or any website into a standalone Dock & Spotlight app with zero Electron RAM overhead.
 - **Clipboard History (`Win+V`)** — Zero-CPU Wayland clipboard watcher (`wl-paste --watch`) with instant keyboard-driven search.
-- **Gleam Flex & Health Card (`Win+B`)** — Live RAM vs Windows 11 benchmark, ZRAM compression pool, cold boot time, adaptive hardware tier, privacy shield, 1-click Copy Flex Stats, and **Auto-Repair**.
+- **Motius Flex & Health Card (`Win+B`)** — Live RAM vs Windows 11 benchmark, ZRAM compression pool, cold boot time, adaptive hardware tier, privacy shield, 1-click Copy Flex Stats, and **Auto-Repair**.
 - **Lite Mode & Game Boost (`Win+G`)** — Instantly pause live wallpapers, cut GPU blur, freeze background noise, and wrap games with `gamemoderun` for maximum FPS.
 - **First-Boot Welcome** — 60-second theme, wallpaper, and optional Starter Pack picker (*Everyday*, *PC Gaming*, *Creator Studio*, *Developer*) while keeping the base install 100% bloat-free.
 
@@ -156,10 +143,10 @@ Every custom GleamOS app is compiled to a tiny **19–43 KB native C / GTK3 Wayl
 ## Performance & Minimum Requirements
 
 <p align="center">
-  <img src="assets/ram-comparison.png" alt="GleamOS vs Windows 11 RAM Usage and Minimum Requirements" width="100%" />
+  <img src="assets/ram-comparison.png" alt="MotiusOS vs Windows 11 RAM Usage and Minimum Requirements" width="100%" />
 </p>
 
-GleamOS automatically classifies your hardware on every boot in `<40 ms` (`gleam-hw-tune`):
+MotiusOS automatically classifies your hardware on every boot in `<40 ms` (`motius-hw-tune`):
 
 | Tier | Detected Hardware | Automatic Tuning |
 | :--- | :--- | :--- |
@@ -189,13 +176,13 @@ GleamOS automatically classifies your hardware on every boot in `<40 ms` (`gleam
 
 ## Windows-Familiar Shortcuts
 
-Powered by the 19 KB pure-C `gleamd` daemon (~1.5 MB RSS, 0% idle CPU):
+Powered by the 19 KB pure-C `motiusd` daemon (~1.5 MB RSS, 0% idle CPU):
 
 | Shortcut | Action |
 | :--- | :--- |
-| **Tap `Win` / `Super`** *(or `Alt + Space`)* | Open **Gleam Spotlight** (instant search & calculator) |
+| **Tap `Win` / `Super`** *(or `Alt + Space`)* | Open **Motius Spotlight** (instant search & calculator) |
 | **`Win + V`** | Open **Clipboard History** |
-| **`Win + B`** | Open **Gleam Flex & Health Card** |
+| **`Win + B`** | Open **Motius Flex & Health Card** |
 | **`Win + G`** | Toggle **Auto Game Boost** (Max FPS) |
 | **`Win + Shift + S`** | **Smart Screenshot** (saves to `~/Pictures/Screenshots` + copies to clipboard) |
 | **`Ctrl + Shift + Esc`** | Open **System Monitor** (Task Manager) |
@@ -207,51 +194,90 @@ Powered by the 19 KB pure-C `gleamd` daemon (~1.5 MB RSS, 0% idle CPU):
 
 ---
 
-## Support Gleam Studios (Keep GleamOS $0 Forever)
+## Support MotiusOS (Keep It $0 Forever)
 
-GleamOS will **never** lock features behind a $25 paywall, add forced telemetry, or show desktop ads.
-If GleamOS revived an old laptop or saved you from buying a new PC, you can optionally chip in to help **Gleam Studios** buy old 2008–2016 test laptops, fix hardware drivers, and ship faster updates:
+MotiusOS will **never** lock features behind a $25 paywall, add forced telemetry, or show desktop ads.
+If MotiusOS revived an old laptop or saved you from buying a new PC, you can optionally **buy Ignatius a soda** — every tip helps buy old 2008–2016 test laptops, fix hardware drivers, and ship faster updates:
 
 <p align="center">
-  <a href="https://donate.stripe.com/14AfZh8Wy9iIei72Gsbsc06"><img src="https://img.shields.io/badge/Buy%20a%20Coffee-$5-10B981?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $5" /></a>
-  <a href="https://donate.stripe.com/28EcN57Su1Qg4Hx6WIbsc07"><img src="https://img.shields.io/badge/Supporter-$10-38BDF8?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $10" /></a>
-  <a href="https://donate.stripe.com/eVqdR97SugLac9Zdl6bsc08"><img src="https://img.shields.io/badge/Hardware%20Lab%20Hero-$25-635BFF?style=for-the-badge&logo=stripe&logoColor=white" alt="Donate $25" /></a>
-  <a href="https://donate.stripe.com/14A9ATegSamMfmbgxibsc05"><img src="https://img.shields.io/badge/Custom%20Amount-Any%20$-0F172A?style=for-the-badge&logo=stripe&logoColor=white" alt="Custom Donation" /></a>
+  <a href="https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13"><img src="https://img.shields.io/badge/Buy%20Me%20a%20Soda-Any%20Amount-10B981?style=for-the-badge&logo=heart&logoColor=white" alt="Buy Me a Soda" /></a>
 </p>
 
 <p align="center">
-  <em>Apple Pay, Google Pay &amp; Cards via Stripe &bull; Leave your Discord or YouTube handle at checkout for an optional community shoutout!</em>
+  <em>Tips via <b>Buy Me Soda</b> &bull; no account, no subscription &bull; leave your Discord or YouTube handle with your tip for an optional community shoutout!</em>
 </p>
+
+<br />
+
+## 🔐 Parrot-Class Security Suite (`motius-security`)
+
+MotiusOS ships a **Parrot OS-style security toolkit** on top of its lightweight desktop — every tool comes straight from the official Debian 13 repositories and stays at the latest version with one command.
+
+```bash
+sudo motius-security list                 # Browse the 8 toolkit categories
+sudo motius-security install hardening    # Defensive baseline (recommended first)
+sudo motius-security install all          # Full Parrot-class toolkit (59 packages)
+sudo motius-security harden               # AppArmor + UFW firewall + fail2ban + auditd
+sudo motius-security audit                # Lynis + rkhunter + ClamAV self-audit
+sudo motius-security update               # Latest packages: full-upgrade + autoremove
+```
+
+| Category | Tools |
+|---|---|
+| 🛡️ **Hardening** | `apparmor` `auditd` `ufw` `fail2ban` `usbguard` `lynis` `rkhunter` `chkrootkit` `clamav` `debsums` `needrestart` |
+| 🔎 **Reconnaissance** | `nmap` `masscan` `netdiscover` `dnsrecon` `theHarvester` `whois` `bind9-dnsutils` `net-tools` `traceroute` |
+| 🌐 **Web App Analysis** | `nikto` `sqlmap` `gobuster` `dirb` `wapiti` `whatweb` `curl` `httpie` |
+| 🔑 **Password Auditing** | `john` `hashcat` `hydra` `crunch` `cewl` |
+| 📡 **Wireless** | `aircrack-ng` `kismet` `reaver` `wifite` `macchanger` |
+| 🐍 **Sniffing & Spoofing** | `wireshark` `tcpdump` `bettercap` `responder` `dsniff` `ngrep` |
+| 🔍 **Forensics** | `sleuthkit` `binwalk` `testdisk` `foremost` `dc3dd` |
+| 🕵️ **Privacy & Anonymity** | `tor` `torbrowser-launcher` `proxychains4` `keepassxc` `veracrypt` `gnupg` `mat2` `secure-delete` |
+
+**Keeping everything at the latest version** — `sudo motius-security update` performs `apt update && full-upgrade` so the base OS *and* toolkit always track the newest packages Debian ships, security patches included.
+
+> **Ethical use:** these tools are for auditing **your own** machines and authorized engagements — the same rule that applies on Parrot OS.
+
+<details>
+<summary><strong>How the hardening baseline works</strong></summary>
+
+- **AppArmor** — mandatory access control enforced for confined services
+- **UFW firewall** — default-deny inbound / allow-outbound (SSH is permitted automatically if present)
+- **fail2ban** — brute-force protection for network services
+- **auditd** — kernel-level audit logging for post-incident review
+- **`usbguard` is deliberately *not* auto-enabled** (it can lock out your own keyboard). The tool prints the exact 2-step command to enable it safely yourself.
+
+</details>
 
 <br />
 
 ## Installation
 
-1. Download **`gleam-os-1.3.0-amd64.iso`** (1.85 GB) free from the [**Official Gleam Studios Site**](https://spidermonkey1234.github.io/gleam-os/#download) or [**GitHub Latest Release**](https://github.com/Spidermonkey1234/gleam-os/releases/latest).
+1. Download **`motius-os-1.3.0-amd64.iso`** (1.85 GB) free from the [**Official Motius Studios Site**](https://motius.github.io/Motius-OS/#download) or [**GitHub Latest Release**](https://github.com/motius/Motius-OS/releases/latest).
 2. Copy the ISO onto a [**Ventoy**](https://www.ventoy.net/) USB drive *(recommended — drag & drop, no reflashing)*, or flash it with **Rufus** / **BalenaEtcher**.
-3. Boot from USB to try the complete Live Desktop immediately or launch **Install GleamOS** (supports clean install or dual-booting alongside Windows).
-4. Once installed, open **Gleam Updater** anytime to install future updates in 1 click without reinstalling.
+3. Boot from USB to try the complete Live Desktop immediately or launch **Install MotiusOS** (supports clean install or dual-booting alongside Windows).
+4. Once installed, open **Motius Updater** anytime to install future updates in 1 click without reinstalling.
 
 <details>
-<summary><strong>Full <code>gleam</code> CLI Reference</strong></summary>
+<summary><strong>Full <code>motius</code> CLI Reference</strong></summary>
 
 ```bash
-gleam status              # View active compatibility layers & RAM usage
-gleam bench [--cli]       # Open Live RAM vs Windows 11 Flex & Health Card (Win+B)
-gleam clip                # Open Wayland Clipboard History (Win+V)
-gleam webapps             # Turn any website into a standalone Dock app (0 MB idle)
-gleam welcome             # Open First-Boot Welcome & Starter App Packs
-gleam boost [on|off|run]  # Toggle Game Boost / Max-FPS Mode (Win+G)
-gleam shot [--full]       # Smart Screenshot to ~/Pictures/Screenshots + Clipboard
-gleam store               # Open Gleam Store (Flathub + Debian APT)
-gleam update [rollback]   # 1-click OTA Updater & Rollback Snapshots
-gleam wallpaper           # Open 31-Wallpaper 4K Static & Live Video Studio
-gleam lite [on|off]       # Toggle Lite / Max-FPS efficiency mode
-gleam spotlight           # Open liquid-glass Gleam Search
-gleam enable gaming       # Install Steam, Heroic, DXVK & Proton stack
-gleam enable android      # Enable on-demand Waydroid Android layer
-gleam doctor --fix        # Self-healing audio, Wi-Fi, GPU, ZRAM & package doctor
-gleam boot-win            # One-shot UEFI reboot into Windows
+motius status              # View active compatibility layers & RAM usage
+motius bench [--cli]       # Open Live RAM vs Windows 11 Flex & Health Card (Win+B)
+motius clip                # Open Wayland Clipboard History (Win+V)
+motius webapps             # Turn any website into a standalone Dock app (0 MB idle)
+motius welcome             # Open First-Boot Welcome & Starter App Packs
+motius boost [on|off|run]  # Toggle Game Boost / Max-FPS Mode (Win+G)
+motius shot [--full]       # Smart Screenshot to ~/Pictures/Screenshots + Clipboard
+motius store               # Open Motius Store (Flathub + Debian APT)
+motius update [rollback]   # 1-click OTA Updater & Rollback Snapshots
+motius wallpaper           # Open 31-Wallpaper 4K Static & Live Video Studio
+motius lite [on|off]       # Toggle Lite / Max-FPS efficiency mode
+motius spotlight           # Open liquid-glass Motius Search
+motius enable gaming       # Install Steam, Heroic, DXVK & Proton stack
+motius enable android      # Enable on-demand Waydroid Android layer
+motius doctor --fix        # Self-healing audio, Wi-Fi, GPU, ZRAM & package doctor
+sudo motius-security install hardening  # Parrot-class baseline: AppArmor, UFW, fail2ban, Lynis, ClamAV
+motius boot-win            # One-shot UEFI reboot into Windows
 ```
 
 </details>
@@ -268,15 +294,15 @@ gleam boot-win            # One-shot UEFI reboot into Windows
 <details>
 <summary><strong>Source Code Layout</strong></summary>
 
-The native C source files powering GleamOS's hotkey daemon and GTK3 Wayland utility suite live directly in [`src/`](src/):
-- [`src/gleamd.c`](src/gleamd.c) — 19 KB pure-C Linux `evdev` global hotkey daemon
+The native C source files powering MotiusOS's hotkey daemon and GTK3 Wayland utility suite live directly in [`src/`](src/):
+- [`src/motiusd.c`](src/motiusd.c) — 19 KB pure-C Linux `evdev` global hotkey daemon
 - [`src/cf-spotlight-ui.c`](src/cf-spotlight-ui.c) — Liquid-glass native Wayland Spotlight search
-- [`src/gleam-wallpaper-ui.c`](src/gleam-wallpaper-ui.c) & [`src/gleam-wallpaper-daemon.c`](src/gleam-wallpaper-daemon.c) — 4K Static & Live Video Wallpaper Studio + Wayland video surface daemon
-- [`src/gleam-update-ui.c`](src/gleam-update-ui.c) — 1-click GitHub Releases OTA Updater with Rollback UI
-- [`src/gleam-clip-ui.c`](src/gleam-clip-ui.c) — Searchable Wayland Clipboard History (`Win+V`)
-- [`src/gleam-webapps-ui.c`](src/gleam-webapps-ui.c) — Zero-bloat Web Apps Studio
-- [`src/gleam-bench-ui.c`](src/gleam-bench-ui.c) — Live RAM Flex & System Health Card (`Win+B`)
-- [`src/gleam-welcome-ui.c`](src/gleam-welcome-ui.c) — First-Boot Welcome & Optional Starter Packs
+- [`src/motius-wallpaper-ui.c`](src/motius-wallpaper-ui.c) & [`src/motius-wallpaper-daemon.c`](src/motius-wallpaper-daemon.c) — 4K Static & Live Video Wallpaper Studio + Wayland video surface daemon
+- [`src/motius-update-ui.c`](src/motius-update-ui.c) — 1-click GitHub Releases OTA Updater with Rollback UI
+- [`src/motius-clip-ui.c`](src/motius-clip-ui.c) — Searchable Wayland Clipboard History (`Win+V`)
+- [`src/motius-webapps-ui.c`](src/motius-webapps-ui.c) — Zero-bloat Web Apps Studio
+- [`src/motius-bench-ui.c`](src/motius-bench-ui.c) — Live RAM Flex & System Health Card (`Win+B`)
+- [`src/motius-welcome-ui.c`](src/motius-welcome-ui.c) — First-Boot Welcome & Optional Starter Packs
 
 </details>
 
@@ -286,7 +312,9 @@ The native C source files powering GleamOS's hotkey daemon and GTK3 Wayland util
 
 Built on **Debian 13 (Trixie)** & **Cutefish Wayland** &bull; Open Source under the [MIT License](LICENSE)
 
-If GleamOS revived an old laptop or saved you from buying a new PC, consider starring the repo &#11088;
+Crafted by **Ignatius** &mdash; Lead Developer at [motius.dev](https://motius.dev)
+
+If MotiusOS revived an old laptop or saved you from buying a new PC, consider starring the repo &#11088;
 
 </div>
 
@@ -294,6 +322,6 @@ If GleamOS revived an old laptop or saved you from buying a new PC, consider sta
 
 ### Community
 - **Official Discord Server:** https://discord.gg/AKMgthDxMZ
-- **Official Website (Gleam Studios):** https://spidermonkey1234.github.io/gleam-os/
-- **Support Gleam Studios (Voluntary Tips):** https://donate.stripe.com/14A9ATegSamMfmbgxibsc05
-- **YouTube Channel:** https://www.youtube.com/@GleamOS
+- **Official Website (Motius Studios):** https://motius.github.io/Motius-OS/
+- **Buy Me a Soda (Voluntary Tips):** https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13
+- **YouTube Channel:** https://www.youtube.com/@MotiusOS

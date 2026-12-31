@@ -1,0 +1,85 @@
+# MotiusOS Security Toolkit — Parrot-class tooling, 100% from official Debian 13 (Trixie) repos.
+# Managed by `motius-security`. Format:
+#   # [category] Description
+#   one package per line; blank lines and # comments are ignored.
+#
+# Install a category:   sudo motius-security install <category>
+# Install everything:   sudo motius-security install all
+# Keep tools latest:    sudo motius-security update
+#
+# Ethical use: audit YOUR OWN systems and authorized engagements only.
+
+# [hardening] Defensive baseline (recommended for every install)
+apparmor
+auditd
+ufw
+fail2ban
+nftables
+usbguard
+rkhunter
+chkrootkit
+lynis
+clamav
+clamav-daemon
+debsums
+needrestart
+
+# [recon] Information gathering & network mapping
+nmap
+masscan
+netdiscover
+dnsrecon
+theharvester
+whois
+bind9-dnsutils
+net-tools
+traceroute
+
+# [web] Web application analysis
+nikto
+sqlmap
+gobuster
+dirb
+wapiti
+whatweb
+curl
+httpie
+
+# [passwords] Password auditing & recovery
+john
+hashcat
+hydra
+crunch
+cewl
+
+# [wireless] Wireless auditing
+aircrack-ng
+kismet
+reaver
+wifite
+macchanger
+
+# [sniffing] Sniffing, spoofing & traffic analysis
+wireshark
+tcpdump
+bettercap
+responder
+dsniff
+ngrep
+
+# [forensics] Forensics & recovery
+sleuthkit
+binwalk
+testdisk
+foremost
+dc3dd
+
+# [privacy] Privacy, anonymity & crypto
+tor
+torbrowser-launcher
+proxychains4
+keepassxc
+veracrypt
+gnupg
+mat2
+secure-delete

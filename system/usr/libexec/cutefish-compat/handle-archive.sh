@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# GleamOS 1.2.3 — Safe Archive Extractor
+# MotiusOS 1.2.3 — Safe Archive Extractor
 # Fixes Issue #17.5: strips ONLY known archive extensions (preserves dots in filenames
 # like `my.file.tar.gz` -> `my.file/` and `.hidden.zip` -> `.hidden/`), checks writable dir,
 # never hangs on password-protected archives, cleans up empty folders on failure.

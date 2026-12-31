@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Shared helper library for GleamOS 1.2.4 Universal App Compatibility Layer & Desktop Tools.
+# Shared helper library for MotiusOS 1.2.4 Universal App Compatibility Layer & Desktop Tools.
 
 CF_DATA_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/cutefish-compat"
 CF_CACHE_DIR="${XDG_CACHE_HOME:-$HOME/.cache}/cutefish-compat"
@@ -70,9 +70,9 @@ cf_notify() {
     local title="$1"
     local body="$2"
     if command -v notify-send >/dev/null 2>&1 && [[ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]]; then
-        notify-send --app-name="GleamOS" -- "$title" "$body" || true
+        notify-send --app-name="MotiusOS" -- "$title" "$body" || true
     else
-        printf '[GleamOS] %s: %s\n' "$title" "$body"
+        printf '[MotiusOS] %s: %s\n' "$title" "$body"
     fi
 }
 
@@ -91,7 +91,7 @@ cf_run_in_terminal() {
         tmp_base="${CF_CACHE_DIR}"
         mkdir -p "$tmp_base" 2>/dev/null || tmp_base="/tmp"
     fi
-    done_file=$(mktemp "${tmp_base}/gleam-term-done.XXXXXX")
+    done_file=$(mktemp "${tmp_base}/motius-term-done.XXXXXX")
     start_file="${done_file}.started"
     rm -f "$done_file" "$start_file"
 

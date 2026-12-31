@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# GleamOS Pre-Release Automated Verification Gate
+# MotiusOS Pre-Release Automated Verification Gate
 # Usage:
 #   verify-release.sh --pre-build [VERSION]
 #   verify-release.sh --post-build [VERSION] [ISO_PATH]
@@ -7,7 +7,7 @@ set -euo pipefail
 
 MODE="${1:---pre-build}"
 VER="${2:-1.2.3}"
-ISO_PATH="${3:-/mnt/d/cutefish-flow/out/gleam-os-${VER}-amd64.iso}"
+ISO_PATH="${3:-/mnt/d/cutefish-flow/out/motius-os-${VER}-amd64.iso}"
 
 ROOT="/mnt/d/cutefish-flow"
 INC="${ROOT}/iso/config/includes.chroot"
@@ -20,14 +20,14 @@ pass() { printf '  [PASS] %s\n' "$1"; }
 fail() { printf '  [FAIL] %s\n' "$1" >&2; FAILS=$((FAILS + 1)); }
 
 echo "================================================================"
-echo "  GleamOS ${VER} Automated Verification Gate (${MODE})"
+echo "  MotiusOS ${VER} Automated Verification Gate (${MODE})"
 echo "================================================================"
 
 echo "[1] Checking C sources & 11 native ELF binaries..."
 ACTIVE_SRCS=(
-    gleamd.c cf-spotlight-ui.c gleam-wallpaper-daemon.c gleam-wallpaper-ui.c
-    gleam-glass-ui.c gleam-store-ui.c gleam-update-ui.c gleam-webapps-ui.c
-    gleam-boot-ui.c gleam-bench-ui.c gleam-welcome-ui.c
+    motiusd.c cf-spotlight-ui.c motius-wallpaper-daemon.c motius-wallpaper-ui.c
+    motius-glass-ui.c motius-store-ui.c motius-update-ui.c motius-webapps-ui.c
+    motius-boot-ui.c motius-bench-ui.c motius-welcome-ui.c
 )
 GDK_BAD=0
 for sc in "${ACTIVE_SRCS[@]}"; do
@@ -42,9 +42,9 @@ else
 fi
 
 BINS=(
-    gleamd cf-spotlight-ui gleam-wallpaper-daemon gleam-wallpaper-ui
-    gleam-glass-ui gleam-store-ui gleam-update-ui gleam-webapps-ui
-    gleam-boot-ui gleam-bench-ui gleam-welcome-ui
+    motiusd cf-spotlight-ui motius-wallpaper-daemon motius-wallpaper-ui
+    motius-glass-ui motius-store-ui motius-update-ui motius-webapps-ui
+    motius-boot-ui motius-bench-ui motius-welcome-ui
 )
 for b in "${BINS[@]}"; do
     f="${INC}/usr/libexec/cutefish-compat/${b}"
@@ -57,17 +57,17 @@ done
 pass "All 11 native ELF x86_64 binaries present"
 
 for retired in \
-    usr/libexec/cutefish-compat/gleam-clip-ui \
-    usr/libexec/cutefish-compat/gleam-clip-watch.sh \
-    usr/libexec/cutefish-compat/gleam-clip-save.sh \
+    usr/libexec/cutefish-compat/motius-clip-ui \
+    usr/libexec/cutefish-compat/motius-clip-watch.sh \
+    usr/libexec/cutefish-compat/motius-clip-save.sh \
     usr/libexec/cutefish-compat/spotlight-hotkey-daemon.py \
     usr/libexec/cutefish-compat/__pycache__ \
-    usr/lib/systemd/user/gleam-clipboard.service \
-    etc/xdg/autostart/gleamd.desktop \
-    etc/xdg/autostart/gleam-clip-watch.desktop \
-    etc/sddm.conf.d/10-gleam-numlock.conf \
+    usr/lib/systemd/user/motius-clipboard.service \
+    etc/xdg/autostart/motiusd.desktop \
+    etc/xdg/autostart/motius-clip-watch.desktop \
+    etc/sddm.conf.d/10-motius-numlock.conf \
     etc/skel/.config/kcminputrc \
-    usr/share/applications/gleam-clip.desktop; do
+    usr/share/applications/motius-clip.desktop; do
     if [[ -e "${INC}/${retired}" ]]; then
         fail "Retired/obsolete path still in includes.chroot: ${retired}"
     fi
@@ -91,11 +91,11 @@ done < <(find \
     "${ROOT}/iso/config/hooks/normal" \
     "${ROOT}/scripts" \
     -maxdepth 2 -type f \( -name '*.sh' -o -name '*.chroot' -o -path '*/usr/bin/*' -o -path '*/hooks/*' \) \
-    ! -name '*.c' ! -name '*.py' ! -name 'gleam-sync-apps' ! -path '*/__pycache__/*' -print0)
+    ! -name '*.c' ! -name '*.py' ! -name 'motius-sync-apps' ! -path '*/__pycache__/*' -print0)
 
 # Syntax-check Python 3 tools without creating __pycache__ bytecode
-PYTHONDONTWRITEBYTECODE=1 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())' "${INC}/usr/bin/gleam-sync-apps" || fail "Python syntax error in gleam-sync-apps"
-pass "Syntax-checked ${SCRIPT_COUNT} shell scripts + gleam-sync-apps (0 errors)"
+PYTHONDONTWRITEBYTECODE=1 python3 -c 'import ast, sys; ast.parse(open(sys.argv[1], encoding="utf-8").read())' "${INC}/usr/bin/motius-sync-apps" || fail "Python syntax error in motius-sync-apps"
+pass "Syntax-checked ${SCRIPT_COUNT} shell scripts + motius-sync-apps (0 errors)"
 
 if grep -rn 'export GDK_BACKEND=wayland' "${INC}/usr/bin/" 2>/dev/null; then
     fail "Found forced export GDK_BACKEND=wayland in usr/bin/*"
@@ -108,10 +108,10 @@ echo "[3] Checking security, config & branding invariants..."
 find "${INC}/etc" "${INC}/usr/lib/systemd" "${INC}/usr/share/applications" "${INC}/usr/share/polkit-1" \
     -type f ! -name '*.png' ! -name '*.jpg' -exec sed -i 's/\r$//' {} + 2>/dev/null || true
 
-if [[ "$(tr -d ' \r\n' < "${INC}/etc/gleam/version")" == "$VER" ]]; then
-    pass "/etc/gleam/version matches ${VER}"
+if [[ "$(tr -d ' \r\n' < "${INC}/etc/motius/version")" == "$VER" ]]; then
+    pass "/etc/motius/version matches ${VER}"
 else
-    fail "/etc/gleam/version mismatch (expected ${VER})"
+    fail "/etc/motius/version mismatch (expected ${VER})"
 fi
 
 if grep -v '^[[:space:]]*#' "${INC}/etc/udev/rules.d/65-cutefish-spotlight-input.rules" | grep -q 'MODE="0660"' && \
@@ -121,20 +121,20 @@ else
     fail "Input udev rule still world-readable!"
 fi
 
-if grep -q 'Pin-Priority: -1' "${INC}/etc/apt/preferences.d/99-gleam-pin-cutefish"; then
+if grep -q 'Pin-Priority: -1' "${INC}/etc/apt/preferences.d/99-motius-pin-cutefish"; then
     pass "APT pin blocks upstream Cutefish 1.0 revert (Issue #14)"
 else
     fail "Missing APT Cutefish pin!"
 fi
 
-if openssl pkey -pubin -in "${INC}/etc/gleam/release-signing.pub" -noout 2>/dev/null; then
+if openssl pkey -pubin -in "${INC}/etc/motius/release-signing.pub" -noout 2>/dev/null; then
     pass "Ed25519 OTA release public key valid"
 else
-    fail "Invalid /etc/gleam/release-signing.pub!"
+    fail "Invalid /etc/motius/release-signing.pub!"
 fi
 
-if grep -v '^[[:space:]]*#' "${INC}/etc/default/grub.d/99-gleam-sleep.cfg" | grep -q 'mem_sleep_default=deep'; then
-    fail "99-gleam-sleep.cfg still forces global mem_sleep_default=deep!"
+if grep -v '^[[:space:]]*#' "${INC}/etc/default/grub.d/99-motius-sleep.cfg" | grep -q 'mem_sleep_default=deep'; then
+    fail "99-motius-sleep.cfg still forces global mem_sleep_default=deep!"
 else
     pass "No global mem_sleep_default=deep forcing"
 fi
@@ -158,16 +158,16 @@ else
     fail "Missing skel services.conf or gtk-3.0/settings.ini settings!"
 fi
 
-if [[ -f "${INC}/usr/share/gleam/gleam-logo.png" ]]; then
-    pass "Dedicated GleamOS logo present at /usr/share/gleam/gleam-logo.png"
+if [[ -f "${INC}/usr/share/motius/motius-logo.png" ]]; then
+    pass "Dedicated MotiusOS logo present at /usr/share/motius/motius-logo.png"
 else
-    fail "Missing /usr/share/gleam/gleam-logo.png!"
+    fail "Missing /usr/share/motius/motius-logo.png!"
 fi
 
-if [[ -x "${INC}/etc/initramfs-tools/hooks/zz-gleam-slim-initrd" || -f "${INC}/etc/initramfs-tools/hooks/zz-gleam-slim-initrd" ]]; then
-    pass "Slim initramfs hook present (zz-gleam-slim-initrd)"
+if [[ -x "${INC}/etc/initramfs-tools/hooks/zz-motius-slim-initrd" || -f "${INC}/etc/initramfs-tools/hooks/zz-motius-slim-initrd" ]]; then
+    pass "Slim initramfs hook present (zz-motius-slim-initrd)"
 else
-    fail "Missing zz-gleam-slim-initrd hook!"
+    fail "Missing zz-motius-slim-initrd hook!"
 fi
 
 if [[ "$MODE" == "--post-build" ]]; then
@@ -178,13 +178,13 @@ if [[ "$MODE" == "--post-build" ]]; then
         pass "Chroot /etc/debian_chroot removed"
     fi
 
-    if chroot "$CHROOT" visudo -cf /etc/sudoers.d/10-gleam-pwfeedback >/dev/null 2>&1; then
-        pass "visudo -cf /etc/sudoers.d/10-gleam-pwfeedback OK"
+    if chroot "$CHROOT" visudo -cf /etc/sudoers.d/10-motius-pwfeedback >/dev/null 2>&1; then
+        pass "visudo -cf /etc/sudoers.d/10-motius-pwfeedback OK"
     else
-        fail "visudo check FAILED on /etc/sudoers.d/10-gleam-pwfeedback!"
+        fail "visudo check FAILED on /etc/sudoers.d/10-motius-pwfeedback!"
     fi
 
-    SUDO_MODE=$(stat -c '%a' "${CHROOT}/etc/sudoers.d/10-gleam-pwfeedback" 2>/dev/null || echo "0")
+    SUDO_MODE=$(stat -c '%a' "${CHROOT}/etc/sudoers.d/10-motius-pwfeedback" 2>/dev/null || echo "0")
     if [[ "$SUDO_MODE" == "440" ]]; then
         pass "sudoers drop-in mode is 0440"
     else
@@ -284,17 +284,17 @@ if [[ "$MODE" == "--post-build" ]]; then
 
     echo "[6] Checking signed OTA release bundle..."
     OTA_MAN="${UPDATES}/manifest.json"
-    OTA_TAR_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("tarball","gleam-update-latest.tar.gz"))' "$OTA_MAN" 2>/dev/null || echo "gleam-update-latest.tar.gz")
+    OTA_TAR_NAME=$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1])).get("tarball","motius-update-latest.tar.gz"))' "$OTA_MAN" 2>/dev/null || echo "motius-update-latest.tar.gz")
     OTA_TAR="${UPDATES}/${OTA_TAR_NAME}"
     if [[ -f "$OTA_TAR" && -f "$OTA_MAN" ]]; then
-        if tar -tzf "$OTA_TAR" | grep -qE 'cutefish-installer\.desktop|org\.cutefish\.installer\.policy|99-cutefish-live-clock\.conf|usr/lib/live|spotlight-hotkey-daemon\.py|gleam-clip-ui|10-gleam-numlock\.conf|__pycache__'; then
+        if tar -tzf "$OTA_TAR" | grep -qE 'cutefish-installer\.desktop|org\.cutefish\.installer\.policy|99-cutefish-live-clock\.conf|usr/lib/live|spotlight-hotkey-daemon\.py|motius-clip-ui|10-motius-numlock\.conf|__pycache__'; then
             fail "OTA tarball contains forbidden live-only or retired files!"
         else
             pass "OTA tarball free of live-only & retired files"
         fi
 
         # Verify manifest SHA-256 & Ed25519 signature against embedded public key
-        python3 - "$OTA_MAN" "$OTA_TAR" "${INC}/etc/gleam/release-signing.pub" <<'PY' || fail "OTA manifest SHA-256 or Ed25519 signature verification failed!"
+        python3 - "$OTA_MAN" "$OTA_TAR" "${INC}/etc/motius/release-signing.pub" <<'PY' || fail "OTA manifest SHA-256 or Ed25519 signature verification failed!"
 import base64, hashlib, json, subprocess, sys, tempfile
 man_path, tar_path, pub_path = sys.argv[1:4]
 m = json.load(open(man_path))
