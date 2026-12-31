@@ -18,19 +18,15 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 [![Buy Me a Soda](https://img.shields.io/badge/Buy%20Me%20a%20Soda-Keep%20MotiusOS%20$0-10B981?style=for-the-badge&logo=heart&logoColor=white)](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13)
 [![Total Downloads](https://img.shields.io/github/downloads/motius/Motius-OS/total?style=for-the-badge&color=0EA5E9&label=Downloads)](https://motius.github.io/Motius-OS/#download)
 [![Latest Release](https://img.shields.io/github/v/release/motius/Motius-OS?style=for-the-badge&logo=github&color=2B8ADA&label=Latest%20Release)](https://github.com/motius/Motius-OS/releases/latest)
-[![Join Discord](https://img.shields.io/badge/Discord-Join%20Community-5865F2?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/AKMgthDxMZ)
-[![Watch Trailer](https://img.shields.io/badge/YouTube-Official%20Trailer-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://youtu.be/p-rgWZuPN74)
-[![Watch Short](https://img.shields.io/badge/Shorts-32s%20Overview-FF0000?style=for-the-badge&logo=youtube&logoColor=white)](https://www.youtube.com/shorts/bEM32MefyRo)
 [![Debian 13](https://img.shields.io/badge/Base-Debian%2013%20Trixie-A81D33?style=for-the-badge&logo=debian&logoColor=white)](https://www.debian.org/)
 [![Wayland](https://img.shields.io/badge/Display-Native%20Wayland-0EA5E9?style=for-the-badge)](https://wayland.freedesktop.org/)
 [![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
 
 <br />
 
-[**Interactive Site & Download (`v1.3.0`)**](https://motius.github.io/Motius-OS/) &nbsp;&bull;&nbsp; [**Buy Me a Soda**](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13) &nbsp;&bull;&nbsp; [**Direct GitHub ISO**](https://github.com/motius/Motius-OS/releases/latest) &nbsp;&bull;&nbsp; [**Watch Launch Trailer**](https://youtu.be/p-rgWZuPN74) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation)
+[**Download `v1.3.0`**](https://motius.github.io/Motius-OS/#download) &nbsp;&bull;&nbsp; [**Release Versions**](#-release-versions) &nbsp;&bull;&nbsp; [**Buy Me a Soda**](https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13) &nbsp;&bull;&nbsp; [**4K Wallpapers**](#-31-curated-4k--live-video-wallpapers) &nbsp;&bull;&nbsp; [**Native Apps**](#-native-c-utility-suite) &nbsp;&bull;&nbsp; [**Shortcuts**](#-windows-familiar-shortcuts) &nbsp;&bull;&nbsp; [**Install Guide**](#-installation) &nbsp;&bull;&nbsp; [**Changelog**](CHANGELOG.md)
 
 <br />
-
 
 <br />
 
@@ -46,11 +42,9 @@ A fast, lightweight, **liquid-glass Linux desktop** built on **Debian 13 (Trixie
 
 <br />
 
-<a href="https://youtu.be/p-rgWZuPN74">
-  <img src="assets/hero-banner.jpg" alt="MotiusOS 1.3.0 Liquid Glass Desktop — Click to Watch Official Launch Trailer" width="100%" />
-</a>
+<img src="assets/hero-banner.jpg" alt="MotiusOS 1.3.0 Liquid Glass Desktop" width="100%" />
 
-<sub><em>Click above to watch the official 66-second Launch Trailer on <a href="https://www.youtube.com/@MotiusOS">@MotiusOS</a> &bull; Try live from USB without installing!</em></sub>
+<sub><em>MotiusOS 1.3.0 &bull; Liquid-glass Wayland desktop on Debian 13 &bull; Try live from USB without installing!</em></sub>
 
 </div>
 
@@ -86,6 +80,29 @@ Microsoft told millions of perfectly working PCs they were "too old" for Windows
     </td>
   </tr>
 </table>
+
+<br />
+
+---
+
+## 📦 Release Versions
+
+**Current version: `v1.3.0` — The Motius Era** &nbsp;&bull;&nbsp; Full history lives in the [CHANGELOG](CHANGELOG.md) &nbsp;&bull;&nbsp; Published builds appear on the [**GitHub Releases page**](https://github.com/motius/Motius-OS/releases)
+
+| Version | Release | Status | Highlights |
+| :--- | :--- | :--- | :--- |
+| [**`v1.3.0`**](CHANGELOG.md#130--the-motius-era) | The Motius Era | **Latest** | Parrot-class security suite (`motius-security`), animated Motius logo, Buy Me Soda donations, complete Motius branding across binaries, paths and docs, mandatory Ed25519 OTA signing |
+| [**`v1.2.4`**](CHANGELOG.md#124--universal-compatibility-hotfix) | Universal Compatibility Hotfix | Superseded | Windows/macOS/Android compatibility fixes — Wine prefix self-heal, Darling `/Applications` sync, Waydroid Binder on Debian 13, 8/8 E2E app tests |
+| [**`v1.2.3`**](CHANGELOG.md#123--rock-solid-edition) | Rock-Solid Edition | Superseded | 60 MB slim initrd, signed Secure Boot, Cutefish pinning, async Motius Store rewrite, legacy NVIDIA fixes, lid-wake & shutdown fixes |
+| `v1.2.2` | — | Superseded | Menu/focus-steal fix, native GTK3 Store, 32+64-bit Wine, Waydroid NVIDIA fix, Secure Boot, RAID initramfs, NTFS, Chromebook audio |
+| `v1.2.1` | — | Superseded | Full build scripts, compatibility handlers, GPU helper and community bug fixes |
+| [**`v1.1.1`**](CHANGELOG.md#111--wallpapers-icons--shortcuts-polish) | Wallpapers, Icons & Shortcuts Polish | Superseded | 31 curated 4K wallpapers, dynamic Wallpaper Studio, custom squircle app icons, reliable `Win` key shortcuts |
+| [**`v1.1.0`**](CHANGELOG.md#110--ultimate-edition) | Ultimate Edition | Superseded | 19 KB pure-C `motiusd` daemon, native GTK3 utility suite, 4-tier hardware tuner, Game Boost, Smart Screenshots |
+| [**`v1.0.3`**](CHANGELOG.md#103--legacy-gpu--standalone-store) | Legacy GPU & Standalone Store | Superseded | Legacy NVIDIA boot fix, automatic Lite Mode on pre-2013 GPUs, standalone Motius Store |
+| [**`v1.0.1`**](CHANGELOG.md#101--serverless-ota--efficiency) | Serverless OTA & Efficiency | Superseded | 1-click Motius Updater from GitHub Releases with SHA-256 verification, Lite Mode, MGLRU |
+| [**`v1.0.0`**](CHANGELOG.md#100--initial-release) | Initial Release | Superseded | First MotiusOS release on Debian 13 + Cutefish Wayland, 4K wallpapers, Spotlight search, universal app compatibility |
+
+> **Upgrading:** install the current build, then use **Motius Updater** (`motius update`) for 1-click OTA updates with automatic rollback snapshots — no reinstall needed. Older versions remain documented in the [CHANGELOG](CHANGELOG.md) for reference.
 
 <br />
 
@@ -127,10 +144,10 @@ Every custom MotiusOS app is compiled to a tiny **19–43 KB native C / GTK3 Way
   <img src="assets/apps-showcase.png" alt="MotiusOS Native C Utility Apps Suite" width="100%" />
 </p>
 
-- **Motius Store** — Browse and 1-click install 2,800+ live Flathub & Debian apps (Discord, Spotify, Steam, OBS, VLC, Roblox/Sober, and more) at 0 MB idle.
+- **Motius Store** — Browse and 1-click install 2,800+ live Flathub & Debian apps (Spotify, Steam, OBS, VLC, Roblox/Sober, and more) at 0 MB idle.
 - **Motius Updater** — One-click serverless OTA updates straight from GitHub Releases, offline `.motiusupdate` support, automatic pre-update rollback snapshots, and a quiet daily update check.
 - **Motius Wallpaper Studio** — Switch across all 31 built-in 4K wallpapers, toggle Auto Light/Dark sync, or upload your own looping video wallpapers.
-- **Motius Web Apps** — Turn ChatGPT, YouTube, Spotify, Netflix, Discord, Google Docs, WhatsApp, Xbox Cloud, or any website into a standalone Dock & Spotlight app with zero Electron RAM overhead.
+- **Motius Web Apps** — Turn ChatGPT, Spotify, Netflix, Google Docs, WhatsApp, Xbox Cloud, or any website into a standalone Dock & Spotlight app with zero Electron RAM overhead.
 - **Clipboard History (`Win+V`)** — Zero-CPU Wayland clipboard watcher (`wl-paste --watch`) with instant keyboard-driven search.
 - **Motius Flex & Health Card (`Win+B`)** — Live RAM vs Windows 11 benchmark, ZRAM compression pool, cold boot time, adaptive hardware tier, privacy shield, 1-click Copy Flex Stats, and **Auto-Repair**.
 - **Lite Mode & Game Boost (`Win+G`)** — Instantly pause live wallpapers, cut GPU blur, freeze background noise, and wrap games with `gamemoderun` for maximum FPS.
@@ -167,7 +184,7 @@ MotiusOS automatically classifies your hardware on every boot in `<40 ms` (`moti
 | **Windows & PC Games** | `.exe`, `.msi`, `.bat`, `.cmd`, `.lnk` | Wine 10 WoW64, auto-DXVK, GameMode, Steam/Heroic | `0 MB` |
 | **Android** | `.apk`, `.xapk`, `.apkm` | Waydroid multi-window (on-demand) | `0 MB` |
 | **macOS (Preview)** | `.dmg`, `.pkg`, `.app` | Darling Preview (on-demand) | `0 MB` |
-| **Web Apps** | Any URL (`ChatGPT`, `YouTube`, `Spotify`, `Netflix`…) | Standalone Chromium `--app` | `0 MB` |
+| **Web Apps** | Any URL (`ChatGPT`, `Spotify`, `Netflix`…) | Standalone Chromium `--app` | `0 MB` |
 | **Archives** | `.zip`, `.7z`, `.rar`, `.tar.*`, `.iso`, `.cab` | `bsdtar`, `7zip`, `unrar-free`, `zstd` | `0 MB` |
 
 <br />
@@ -196,7 +213,7 @@ Powered by the 19 KB pure-C `motiusd` daemon (~1.5 MB RSS, 0% idle CPU):
 
 ## Support MotiusOS (Keep It $0 Forever)
 
-MotiusOS will **never** lock features behind a $25 paywall, add forced telemetry, or show desktop ads.
+MotiusOS will **never** lock features behind a paywall, add forced telemetry, or show desktop ads.
 If MotiusOS revived an old laptop or saved you from buying a new PC, you can optionally **buy Ignatius a soda** — every tip helps buy old 2008–2016 test laptops, fix hardware drivers, and ship faster updates:
 
 <p align="center">
@@ -204,7 +221,7 @@ If MotiusOS revived an old laptop or saved you from buying a new PC, you can opt
 </p>
 
 <p align="center">
-  <em>Tips via <b>Buy Me Soda</b> &bull; no account, no subscription &bull; leave your Discord or YouTube handle with your tip for an optional community shoutout!</em>
+  <em>Tips via <b>Buy Me Soda</b> &bull; no account, no subscription &bull; leave a note with your tip and it may appear in the next release notes!</em>
 </p>
 
 <br />
@@ -274,9 +291,9 @@ Keep the private key out of git, forever.
 The repo's `system/` tree maps 1:1 onto live-build's `config/includes.chroot/` overlay:
 
 1. Initialize a live-build workspace from a Debian 13 / Cutefish base (or unpack the
-   upstream GleamOS ISO — the layout matches).
+   upstream base ISO — the layout matches).
 2. `rsync -a system/ <workspace>/config/includes.chroot/` after **removing stale
-   `gleam-*` files** from the base (`find <chroot> -name '*gleam*' -exec rm -rf {} +`).
+   pre-fork files** from the base image.
 3. Compile the native C utilities: `cd src && make` → install the 11 binaries into
    `usr/libexec/cutefish-compat/` and `usr/bin/` as per `src/Makefile`.
 4. Repack the ISO (the reference flow in `scripts/wsl-fast-iso.sh` uses `xorriso`;
@@ -290,7 +307,7 @@ The repo's `system/` tree maps 1:1 onto live-build's `config/includes.chroot/` o
 
 ## Installation
 
-1. Download **`motius-os-1.3.0-amd64.iso`** (1.85 GB) free from the [**Official Motius Studios Site**](https://motius.github.io/Motius-OS/#download) or [**GitHub Latest Release**](https://github.com/motius/Motius-OS/releases/latest).
+1. Download **`motius-os-1.3.0-amd64.iso`** (1.85 GB) free from the [**Official Motius Studios Site**](https://motius.github.io/Motius-OS/#download) or the [**GitHub Releases page**](https://github.com/motius/Motius-OS/releases) — see [**Release Versions**](#-release-versions) above for every version.
 2. Copy the ISO onto a [**Ventoy**](https://www.ventoy.net/) USB drive *(recommended — drag & drop, no reflashing)*, or flash it with **Rufus** / **BalenaEtcher**.
 3. Boot from USB to try the complete Live Desktop immediately or launch **Install MotiusOS** (supports clean install or dual-booting alongside Windows).
 4. Once installed, open **Motius Updater** anytime to install future updates in 1 click without reinstalling.
@@ -358,8 +375,9 @@ If MotiusOS revived an old laptop or saved you from buying a new PC, consider st
 
 ---
 
-### Community
-- **Official Discord Server:** https://discord.gg/AKMgthDxMZ
+### MotiusOS Links
 - **Official Website (Motius Studios):** https://motius.github.io/Motius-OS/
+- **GitHub Repository:** https://github.com/motius/Motius-OS
+- **Release Versions:** https://github.com/motius/Motius-OS/releases
+- **Changelog:** [CHANGELOG.md](CHANGELOG.md)
 - **Buy Me a Soda (Voluntary Tips):** https://buymesoda.com/lllcuDCr25N1a1peiKOCl22Oaf13
-- **YouTube Channel:** https://www.youtube.com/@MotiusOS
